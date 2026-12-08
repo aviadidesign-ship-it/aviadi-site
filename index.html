@@ -1,0 +1,1333 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* section curtain: ink panel sweeps across with the section name, then reveals it */
+#curtain{position:fixed;inset:0;z-index:9999;pointer-events:none;display:grid;place-items:center;background:var(--ink);color:var(--paper);transform:translateX(100%);visibility:hidden}
+#curtain b{font:900 clamp(70px,14vw,220px)/.85 Heebo,sans-serif;letter-spacing:-.06em;opacity:0;transform:translateY(40px)}
+#curtain i{position:absolute;inset-inline:0;bottom:0;height:10px;background:var(--hot);transform:scaleX(0);transform-origin:right}
+#curtain.in{visibility:visible;transform:none;transition:transform .48s cubic-bezier(.77,0,.18,1)}
+#curtain.in b{opacity:1;transform:none;transition:opacity .35s .22s,transform .5s .18s cubic-bezier(.2,.8,.2,1)}
+#curtain.in i{transform:scaleX(1);transition:transform .55s .15s cubic-bezier(.7,0,.2,1)}
+#curtain.out{visibility:visible;transform:translateX(-100%);transition:transform .55s cubic-bezier(.77,0,.18,1)}
+#curtain.out b{opacity:0;transform:translateY(-30px);transition:opacity .2s,transform .3s}
+.landed .rise{animation:landUp .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes landUp{from{opacity:0;transform:translateY(50px)}}
+</style></head><body>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אבי עדי עיצוב · תכנון ועיצוב מסעדות, בתי קפה ועסקי אוכל</title>
+<meta name="description" content="סטודיו אבי עדי עיצוב: תכנון ועיצוב מסעדות, בתי קפה, מאפיות וחנויות בכל הארץ. מתוכנית ההעמדה, דרך ההדמיות ותוכניות העבודה, ועד רישוי העסק והפתיחה.">
+<meta name="theme-color" content="#ffd60a">
+<link rel="canonical" href="https://aviadi.co.il/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אבי עדי עיצוב">
+<meta property="og:title" content="אבי עדי עיצוב · תכנון ועיצוב לעסקי אוכל">
+<meta property="og:description" content="מסעדות, בתי קפה, מאפיות וחנויות. אנחנו לא מתחילים מקיר יפה, אנחנו מתחילים מהתוכנית.">
+<meta property="og:url" content="https://aviadi.co.il/">
+<meta property="og:image" content="https://aviadi.co.il/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"אבי עדי עיצוב","description":"תכנון ועיצוב מסעדות, בתי קפה ועסקי אוכל","url":"https://aviadi.co.il/","image":"https://aviadi.co.il/img/og.jpg","telephone":"+972545999273","email":"aviadidesign@gmail.com","address":{"@type":"PostalAddress","streetAddress":"האורן 35","addressLocality":"מבשרת ציון","addressCountry":"IL"},"areaServed":"IL","sameAs":["https://www.instagram.com/aviadidesign/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a studio that is sure of itself; loud statements, honest work, few words
+   IDEA   a printed studio manifesto: a full colour field with a giant name, then pages of work pinned edge to edge
+   PICTURE the projects themselves, big and bleeding off the page; the Ethos plan that turns into the place
+   COLOUR warm paper #eaebe5, ink #111, one hot field, studio yellow #ffd60a, for the opener and the closing call
+   TYPE   Heebo 900 for the giant name and statements, Heebo 500/400 for labels and text
+   LAYOUT laptop: colour opener, rising statements, 3-column work grid with tags, film strip, playbook, colour close; phone: one column in the same order */
+:root{color-scheme:light;--paper:#eaebe5;--ink:#111;--mute:#6f6f69;--line:rgba(17,17,17,.14);--hot:#ffd60a;--pill:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:.92;letter-spacing:-.035em;text-wrap:balance}
+p{margin:0 0 1em;max-width:58ch}
+.pad{padding-inline:max(2.4vw,16px)}
+.mute{color:var(--mute)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* pills nav */
+.top{position:fixed;top:14px;inset-inline:max(2.4vw,16px);z-index:30;display:flex;gap:6px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{background:var(--pill);border:0;padding:7px 12px;font:700 13px/1 Heebo,sans-serif;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;white-space:nowrap}
+.pill.logo{background:var(--ink);color:var(--paper);font-weight:900;font-size:15px}
+.pill:hover{background:var(--ink);color:var(--paper)}
+.pill.hot{background:var(--ink);color:var(--hot);margin-inline-start:auto}
+.pill.hot:hover{background:#fff;color:var(--ink)}
+@media(max-width:600px){.top .pill:not(.logo):not(.hot):not(#motion){display:none}}
+.view{display:none}.view.on{display:block}
+/* opener */
+.open{background:var(--hot);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:64px;padding-bottom:24px;overflow:hidden}
+.name{font:900 clamp(110px,26.5vw,430px)/.78 Heebo,sans-serif;letter-spacing:-.06em;white-space:nowrap;margin-inline:-.02em}
+.sig{width:clamp(220px,26vw,440px);aspect-ratio:150/76;align-self:center;justify-self:start;display:block}
+@keyframes ink{to{stroke-dashoffset:0}}
+.is{font:900 clamp(18px,2.3vw,36px)/1 Heebo,sans-serif;letter-spacing:-.02em;display:flex;gap:.35em;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;align-self:end}
+.swap{display:inline-block;height:1.05em;overflow:hidden;vertical-align:bottom}
+.swap span{display:block;animation:swap 10s infinite cubic-bezier(.7,0,.2,1)}
+.swap span i{display:block;font-style:normal;height:1.05em;white-space:nowrap}
+@keyframes swap{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-1.05em)}50%,68%{transform:translateY(-2.1em)}75%,93%{transform:translateY(-3.15em)}100%{transform:translateY(-4.2em)}}
+.open-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:500;font-size:14px;margin-top:22px}
+@media(max-width:700px){.name{white-space:normal;font-size:36vw;line-height:.78}}
+/* rising statements */
+.rise{overflow:hidden}
+.rise>span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.rise.in>span{transform:none}
+.states{padding-block:clamp(90px,14vw,200px)}
+.state{font:900 clamp(44px,7.4vw,124px)/.9 Heebo,sans-serif;letter-spacing:-.045em;margin-bottom:.35em}
+.state .mute{color:#a3a39c}
+.who{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:44px;font-weight:700;font-size:14px}
+.who button{border:1.5px solid var(--ink);background:none;padding:8px 14px;cursor:pointer;font-weight:700;min-height:40px}
+.who button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+/* work */
+.feature{position:relative;height:min(92svh,900px);overflow:hidden}
+.feature img{width:100%;height:100%;object-fit:cover}
+.feature .tag-block{position:absolute;top:70px;inset-inline:max(2.4vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:#fff;padding:16px;max-width:760px}
+.feature .tag-block b{font:900 clamp(40px,6vw,84px)/.8 Heebo,sans-serif;letter-spacing:-.05em;background:var(--ink);color:#fff;padding:10px 12px 8px}
+.feature .tag-block h2{font:900 clamp(22px,2.4vw,34px)/1 Heebo,sans-serif}
+.feature .cap{position:absolute;bottom:14px;inset-inline-end:max(2.4vw,16px);color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.filters{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.tag{background:#e6e6e1;border:0;padding:5px 8px;font:500 12px/1 Heebo,sans-serif;cursor:pointer;min-height:26px}
+.tag[aria-pressed=true],.tag:hover{background:var(--ink);color:#fff}
+.grid{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);padding-block:20px 40px}
+.card{display:grid;gap:10px;cursor:pointer}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#ddd;position:relative}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.card .ph img.on{opacity:1}
+.card .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.card b{font-weight:900;font-size:17px;letter-spacing:-.01em;display:block;line-height:1.15}
+.card small{color:var(--mute);font-size:14px}
+.card .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:end;max-width:200px}
+.card .go{font-weight:700;font-size:13px;opacity:0;transition:opacity .2s}
+.card:hover .go,.card:focus-visible .go{opacity:1}
+.card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:auto;height:100%;min-height:300px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:span 2}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.card .meta{grid-template-columns:1fr}.card .tags{justify-content:start}}
+/* film strip */
+.strip{overflow:hidden;padding-block:8px;border-block:1px solid var(--line)}
+.strip .run{display:flex;gap:8px;width:max-content;animation:run 60s linear infinite}
+.strip img{height:clamp(110px,14vw,190px);width:auto;aspect-ratio:4/3;object-fit:cover}
+.strip:hover .run{animation-play-state:paused}
+@keyframes run{to{transform:translateX(50%)}}
+/* playbook */
+.pb-h{display:flex;justify-content:space-between;align-items:center;padding-block:100px 18px;font-weight:900;font-size:15px}
+.steps-ico{display:flex;gap:0;border:1.5px solid var(--ink);border-radius:999px;padding:3px}
+.steps-ico i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);margin-inline:-2px;background:var(--paper);transition:background .3s}
+.steps-ico i.on{background:var(--ink)}
+.step{padding-bottom:clamp(60px,8vw,120px)}
+.step .img{height:clamp(260px,46vw,640px);overflow:hidden;margin-bottom:26px;background:#ddd}
+.step .img img{width:100%;height:100%;object-fit:cover}
+.step .img.paper{background:#fff}.step .img.paper img{object-fit:contain;padding:2%}
+.step-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:24px;align-items:end}
+.step h3{font:900 clamp(56px,10vw,170px)/.82 Heebo,sans-serif;letter-spacing:-.055em}
+.step p{font-size:clamp(17px,1.5vw,21px);margin:0}
+@media(max-width:760px){.step-t{grid-template-columns:1fr}}
+/* about */
+.about{padding-block:clamp(90px,12vw,170px) 40px;border-top:2px solid var(--ink)}
+.about-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,60px)}
+.about-h h2{flex:none;font:900 clamp(80px,15vw,250px)/.8 Heebo,sans-serif;letter-spacing:-.06em}
+.about-h>span{font-weight:700;font-size:14px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,70px);align-items:start}
+.portrait{aspect-ratio:4/5;background:#d9d9d2;position:relative;display:grid;place-items:center;text-align:center;color:#77776f;font-weight:700;overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait::after{content:"";position:absolute;inset:auto 0 0 0;height:16%;background:var(--hot);mix-blend-mode:multiply}
+.portrait small{position:relative;z-index:1;display:block;font-weight:400}
+.ab .lead-q{font:900 clamp(30px,3.6vw,56px)/1 Heebo,sans-serif;letter-spacing:-.035em;margin-bottom:28px}
+.ab p{font-size:clamp(17px,1.4vw,20px)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:40px;border-top:2px solid var(--ink);padding-top:14px}
+.team div{font-size:14px}.team b{display:block;font:900 22px/1.1 Heebo,sans-serif;letter-spacing:-.02em}
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,30px);margin-top:clamp(60px,8vw,110px)}
+.beliefs div{border-top:2px solid var(--ink);padding-top:14px}
+.beliefs b{display:block;font:900 clamp(24px,2.4vw,36px)/1 Heebo,sans-serif;letter-spacing:-.03em;margin-bottom:10px}
+.beliefs i{font-style:normal;background:var(--hot);padding:0 .15em}
+.circle{margin-top:clamp(50px,6vw,90px);display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-weight:700}
+.circle .tag{cursor:default}
+@media(max-width:760px){.ab,.beliefs{grid-template-columns:1fr}}
+.draft{font-size:13px;color:var(--mute);margin-top:30px}
+/* duotone signature: black & white with a yellow band, colour on hover */
+.card .ph img,.step .img:not(.paper) img,.strip img{filter:grayscale(1) contrast(1.12);transition:filter .5s,opacity .35s}
+.card .ph::after,.step .img:not(.paper)::after{content:"";position:absolute;inset:auto 0 0 0;height:14%;background:var(--hot);mix-blend-mode:multiply;transition:height .45s cubic-bezier(.2,.8,.2,1);z-index:1}
+.step .img{position:relative}
+.card:hover .ph img,.card.live .ph img,.step.live .img img,.strip img:hover{filter:none}
+.card:hover .ph::after,.card.live .ph::after,.step.live .img::after{height:0}
+/* showreel in the opener */
+.open{position:relative}
+.reelbox{position:absolute;inset-inline-end:max(2.4vw,16px);bottom:24px;height:min(74svh,720px);aspect-ratio:9/16;background:#111;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.reelbox video{width:100%;height:100%;object-fit:cover;display:block}
+.reelbox span{position:absolute;top:10px;inset-inline-start:10px;background:var(--hot);color:var(--ink);font:700 12px Heebo,sans-serif;padding:4px 8px}
+.reelbox button{position:absolute;bottom:10px;inset-inline-start:10px;border:0;background:rgba(17,17,17,.8);color:#fff;font:700 12px Heebo,sans-serif;padding:7px 10px;cursor:pointer;min-height:34px}
+@media(min-width:901px){.open .name{font-size:clamp(100px,19.5vw,330px)}.open>div:last-child{max-width:calc(100% - min(74svh,720px)*9/16 - 40px)}}
+@media(max-width:900px){.reelbox{order:5;position:relative;inset:auto;bottom:auto;height:auto;width:min(78vw,380px);margin:30px 0 6px;justify-self:center}}
+/* reels row */
+.reels{padding-block:30px 50px}
+.reels-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.reels-h h2{font:900 clamp(44px,6vw,96px)/.85 Heebo,sans-serif;letter-spacing:-.05em}
+.reels-h a{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.rrow{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rcard{flex:none;width:clamp(200px,calc((100% - 4*clamp(10px,1.4vw,20px))/5),300px);scroll-snap-align:start;display:grid;gap:8px}
+.rcard .v{position:relative;aspect-ratio:9/16;overflow:hidden;background:#222}
+.rcard video{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12);transition:filter .5s}
+.rcard .v::after{content:"";position:absolute;inset:auto 0 0 0;height:14%;background:var(--hot);mix-blend-mode:multiply;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.rcard:hover video,.rcard.live video{filter:none}
+.rcard:hover .v::after,.rcard.live .v::after{height:0}
+.rcard b{font-weight:900}.rcard small{color:var(--mute)}
+/* entrances: items settle into place one after another */
+.enter-up{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.enter-up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.enter-up{opacity:1;transform:none;transition:none}}
+/* process gallery: two belts of plans, sketches and models moving opposite ways */
+.proc{overflow:hidden;margin:0 calc(-1*max(2.4vw,16px)) 70px;display:grid;gap:12px}
+.prow{display:flex;gap:12px;width:max-content;animation:belt 80s linear infinite}
+.prow.rev{animation-direction:reverse;animation-duration:95s}
+.proc:hover .prow{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(50%)}}
+.proc figure{margin:0;height:clamp(150px,17vw,240px);position:relative;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.proc img{height:100%;width:auto;display:block}
+.proc figcaption{position:absolute;bottom:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;opacity:0;transform:translateY(6px);transition:all .25s}
+.proc figcaption b{color:var(--hot)}
+.proc figure:hover{transform:scale(1.04);z-index:2}
+.proc figure:hover figcaption{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.prow{animation:none}}
+/* floating home / top button */
+.home-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:40;width:86px;height:86px;border:0;background:var(--hot);border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;padding:0;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.home-fab.on{opacity:1;transform:none;pointer-events:auto}
+.home-fab svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.home-fab svg text{font:700 11px Heebo,sans-serif;fill:var(--ink)}
+.home-fab i{position:absolute;inset:19px;border-radius:50%;background:var(--ink);color:var(--hot);display:grid;place-items:center;font:900 22px/1 Heebo,sans-serif;font-style:normal;transition:background .2s,color .2s}
+.home-fab:hover i{background:var(--hot);color:var(--ink)}
+.home-fab:hover svg{animation-duration:4s}
+.home-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.home-fab svg{animation:none}}
+.step .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 3s ease,filter .5s}
+.step .img img.on{opacity:1}
+.step .img img.pp{object-fit:contain;background:#fff;padding:2%;filter:none!important}
+.step.live .img img.on:not(.pp){transform:scale(1.04)}
+.deck-n{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:var(--ink);color:var(--hot);font:700 12px Heebo,sans-serif;padding:4px 8px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+.feature{height:auto;display:flex;flex-direction:column;padding-top:64px;background:var(--paper)}
+.feature .tag-block{position:static;order:-1;margin:0 16px 10px;max-width:none;grid-template-columns:1fr;gap:10px}
+.feature .tag-block b{justify-self:start}
+.feature img{height:58svh}
+.feature .cap{position:static;color:var(--ink);text-shadow:none;padding:10px 16px 0}
+.home-fab{width:66px;height:66px;bottom:14px;inset-inline-end:14px}.home-fab i{inset:15px;font-size:18px}.home-fab svg text{font-size:12px}
+}
+@media(max-width:700px){.top{top:0;inset-inline:0;padding:10px 16px;transition:background .3s}.top.bar{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}}
+/* side-scroll arrows for galleries */
+.hs{position:relative}
+.hs-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--hot);font:900 22px/1 Heebo,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .25s,transform .2s}
+.hs-btn:hover{transform:translateY(-50%) scale(1.08)}
+.hs-btn[disabled]{opacity:0;pointer-events:none}
+.hs-prev{right:8px}.hs-next{left:8px}
+.rrow{scrollbar-width:none}.rrow::-webkit-scrollbar{display:none}
+@media(hover:none){
+ .prow,.strip .run{animation:none!important;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .prow::-webkit-scrollbar,.strip .run::-webkit-scrollbar{display:none}
+ .prow>*,.strip .run>*{scroll-snap-align:center;flex:none}
+ .proc{margin-inline:0}
+}
+/* door blocks */
+.door-block{display:none}
+.door-block.on{display:block}
+.faq{border-top:2px solid var(--ink);margin-bottom:60px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font:900 clamp(20px,2.2vw,32px)/1.1 Heebo,sans-serif;letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:12px 0 0;font-size:clamp(16px,1.3vw,19px);max-width:70ch}
+#pro{margin-bottom:60px}
+.fan-box{background:var(--ink);color:var(--paper);padding:clamp(28px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:60px}
+.fan-box p{font:900 clamp(24px,3vw,44px)/1.05 Heebo,sans-serif;letter-spacing:-.03em;margin:0;max-width:22ch}
+.fan-box .send{background:var(--hot);color:var(--ink)}
+#states .state{transition:opacity .3s}
+/* door intro: where each door leads */
+#door-intro{order:-1;display:none;padding-block:10px 50px}
+#door-intro.on{display:block}
+.di{background:var(--hot);padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:start}
+.di h2{font:900 clamp(40px,6vw,96px)/.85 Heebo,sans-serif;letter-spacing:-.05em}
+.di p{font-size:clamp(17px,1.4vw,20px);margin:14px 0 0}
+.di .q{font-weight:900;font-size:18px;margin-bottom:10px}
+.di .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.di .chips button{border:2px solid var(--ink);background:none;padding:10px 16px;font:900 17px Heebo,sans-serif;cursor:pointer;min-height:46px}
+.di .chips button:hover{background:var(--ink);color:var(--hot)}
+.di .links{display:grid;gap:0;border-top:2px solid var(--ink)}
+.di .links a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(17,17,17,.25);font:900 clamp(20px,2vw,28px)/1.1 Heebo,sans-serif;letter-spacing:-.02em}
+.di .links a::after{content:"←"}
+.di .links a:hover{padding-inline-start:10px}
+@media(max-width:760px){.di{grid-template-columns:1fr}}
+/* article view */
+.art-v .ah{padding-top:120px;padding-bottom:40px;max-width:1100px}
+.ak{font-weight:700;font-size:13px;background:var(--ink);color:var(--hot);padding:3px 8px}
+.art-v h1{font:900 clamp(40px,6vw,96px)/.95 Heebo,sans-serif;letter-spacing:-.04em;margin:18px 0}
+.lede{font-size:clamp(19px,1.7vw,24px);max-width:40ch;margin:0}
+.by{font-size:14px;color:var(--mute)}.by i{font-style:normal;background:var(--hot);color:var(--ink);padding:1px 6px}
+.ab-body{max-width:860px;margin-inline:auto;padding-block:60px 100px}
+.ab-body section{margin:0 0 30px}.ab-body p{font-size:clamp(17px,1.3vw,19px);line-height:1.65;margin:0 0 14px}
+.ab-body h2{font:900 clamp(26px,2.6vw,38px)/1.05 Heebo,sans-serif;letter-spacing:-.025em;margin:6px 0 14px}
+.sn{font-weight:900;font-size:14px;border-bottom:3px solid var(--hot)}
+.af{margin:30px 0 50px}.af img{width:100%;display:block}.af.paper{background:#fff;padding:4%}
+.af figcaption,.vs2 figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.pq{font:900 clamp(28px,3.4vw,52px)/1.05 Heebo,sans-serif;letter-spacing:-.03em;margin:50px 0;padding:24px 0;border-block:3px solid var(--ink);background:linear-gradient(transparent 62%,var(--hot) 62% 88%,transparent 88%) no-repeat;background-size:100% 100%}
+.pq2{margin:30px 0 40px;padding:0 20px;border-inline-start:6px solid var(--hot);font:700 clamp(19px,1.6vw,24px)/1.4 Heebo,sans-serif}.pq2 cite{display:block;font:500 13px Heebo,sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 60px}.vs2 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.nextst{border-top:3px solid var(--ink);padding-top:30px}
+.acta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:var(--hot);font-weight:800;padding:12px 20px;text-decoration:none}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+@media(max-width:600px){.vs2{grid-template-columns:1fr}}
+.al{font-size:clamp(17px,1.3vw,19px);line-height:1.7;padding-inline-start:1.2em;margin:0 0 14px}.al li::marker{color:var(--ink);content:"— "}
+.lic-g{background:var(--ink);color:var(--paper);padding-block:60px}.lic-g h2{font:900 clamp(28px,3vw,44px)/1 Heebo,sans-serif;margin:0 0 6px}.lic-g .mute{color:#aaa}
+.lic-row{overflow-x:auto;margin:24px 0 10px;padding-inline:clamp(16px,4vw,60px)}.lic-row img{height:min(70vh,640px);width:auto;max-width:none;display:block;background:#fff}
+/* accessibility */
+.skip{position:fixed;top:-60px;right:12px;z-index:200;background:var(--ink);color:var(--hot);padding:10px 16px;font-weight:800}
+.skip:focus{top:58px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lic-g :focus-visible,.pill.hot:focus-visible{outline-color:var(--hot)}
+html.still *,html.still *::before,html.still *::after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}
+#motion[aria-pressed=true]{background:var(--ink);color:var(--hot)}
+.legal{font-size:13px;margin-top:24px}.legal a{color:inherit}
+.a11y-v ul{font-size:clamp(17px,1.3vw,19px);line-height:1.7}
+.pcase{margin-top:60px;border-top:3px solid var(--ink);padding-top:30px}
+.pc-h small{font-weight:800;font-size:12px;background:var(--ink);color:var(--hot);padding:3px 8px}
+.pc-h h3{font:900 clamp(26px,2.8vw,42px)/1.05 Heebo,sans-serif;letter-spacing:-.03em;margin:14px 0 8px}
+.pc-h p{max-width:60ch;font-size:clamp(16px,1.3vw,19px);margin:0 0 20px}
+.pc-g{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.pc-g figure{margin:0}.pc-g img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pc-plan img{object-fit:contain;background:#fff;padding:3%}
+.pc-g figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.pc-s{margin-top:24px}
+@media(max-width:800px){.pc-g{grid-template-columns:1fr}}
+/* press */
+.press{padding-block:80px}
+.pr-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(10px,1.4vw,20px);margin-top:20px}
+.pr-c{display:flex;flex-direction:column;gap:8px;background:#fff;padding:20px;color:inherit;text-decoration:none;border-top:4px solid var(--ink);transition:border-color .3s}
+.pr-c:hover{border-color:var(--hot)}
+.pr-c small{font-weight:700;font-size:12px;color:var(--mute)}
+.pr-c h3{font:900 clamp(20px,1.8vw,28px)/1.1 Heebo,sans-serif;letter-spacing:-.02em;margin:0}
+.pr-c p{margin:0;color:var(--mute);font-size:14px}
+.pr-go{margin-top:auto;font-weight:800}
+.pr-v{aspect-ratio:16/9;background:var(--ink);position:relative;display:grid;place-items:center;margin:-20px -20px 8px;background-image:linear-gradient(135deg,#111 0,#111 60%,var(--hot) 60%)}
+.pr-play{width:72px;height:72px;border-radius:50%;background:var(--hot);color:var(--ink);display:grid;place-items:center;font-size:26px;padding-inline-start:4px;transition:transform .3s}
+.pr-main:hover .pr-play{transform:scale(1.1)}
+.pr-dur{position:absolute;bottom:10px;left:10px;background:#000;color:#fff;font-size:12px;padding:2px 6px}
+@media(max-width:900px){.pr-g{grid-template-columns:1fr}}
+.pr-l{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.pr-l a{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .3s}
+.pr-l a:hover{background:var(--hot)}
+.pr-l small{font-size:12px;font-weight:700;color:var(--mute)}.pr-l a:hover small{color:var(--ink)}
+.pr-l b{font-size:clamp(16px,1.3vw,19px)}
+@media(max-width:600px){.pr-l a{grid-template-columns:1fr auto}.pr-l small{grid-column:1/-1}}
+.creds{list-style:none;padding:0;margin:26px 0 0;border-top:2px solid var(--ink)}
+.creds li{display:grid;grid-template-columns:90px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.creds b{font-weight:900}
+.pod{display:grid;grid-template-columns:minmax(220px,.8fr) 2.2fr;gap:clamp(16px,2vw,32px);margin:24px 0 28px;align-items:start}
+.pod-t small{font-weight:800;font-size:12px;background:var(--ink);color:var(--hot);padding:3px 8px}
+.pod-t h3{font:900 clamp(24px,2.4vw,38px)/1.05 Heebo,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}
+.pod-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pod-row figure{margin:0;position:relative;cursor:pointer}
+.pod-row figcaption{background:var(--paper);font-weight:800;font-size:13px;line-height:1.25;padding:8px 2px 0}
+.pod-row video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.pod-row figure::after{content:"הפעלת קול";position:absolute;bottom:48px;left:8px;background:var(--hot);color:var(--ink);font:800 11px Heebo,sans-serif;padding:4px 8px}
+.pod-row figure.snd::after{content:"השתקה";background:var(--ink);color:var(--hot)}
+@media(max-width:900px){.pod{grid-template-columns:1fr}.pod-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.pod-row figure{flex:0 0 46%;scroll-snap-align:start}}
+.gf-pl img{background:#fff;object-fit:contain!important}
+.gf-d{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}.gf-d img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+@media(max-width:700px){.gf-d{grid-template-columns:repeat(2,1fr)}}
+/* articles */
+.arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.art{display:grid;gap:10px;align-content:start;cursor:pointer}
+.art .ph{aspect-ratio:4/3;overflow:hidden;position:relative;background:#fff}
+.art .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s}
+.art .ph img.pp{object-fit:contain;padding:4%}
+.art .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:14%;background:var(--hot);mix-blend-mode:multiply;transition:height .45s}
+.art:hover .ph img{filter:none;transform:scale(1.03)}.art:hover .ph::after{height:0}
+.art small{font-weight:700;font-size:12px}
+.art small i{font-style:normal;background:var(--ink);color:var(--hot);padding:2px 6px;margin-inline-start:6px}
+.art h3{font:900 clamp(19px,1.6vw,24px)/1.1 Heebo,sans-serif;letter-spacing:-.02em}
+.art p{font-size:14px;color:var(--mute);margin:0}
+.art.hide{display:none}
+@media(max-width:1000px){.arts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.arts{grid-template-columns:1fr}}
+/* close */
+.close{background:var(--hot);padding-block:80px 30px}
+.close h2{font:900 clamp(80px,16vw,260px)/.8 Heebo,sans-serif;letter-spacing:-.06em}
+.lead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:44px}
+.lead label{display:grid;gap:6px;font-weight:700;font-size:13px}
+.lead select{font:700 17px Heebo,sans-serif;padding:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:52px;border-radius:0}
+.send{background:var(--ink);color:var(--hot);padding:15px 22px;font-weight:900;min-height:52px;display:inline-flex;align-items:center;white-space:nowrap}
+.send:hover{background:#fff;color:var(--ink)}
+.msg{margin-top:14px;font-weight:500;max-width:none}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-weight:700;font-size:14px;margin-top:90px;border-top:2px solid var(--ink);padding-top:14px}
+.foot span{font-weight:400}
+@media(max-width:760px){.lead{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
+/* project page */
+.p-head{padding-top:110px;padding-bottom:40px}
+.p-head h1{font:900 clamp(34px,4.4vw,68px)/1 Heebo,sans-serif;letter-spacing:-.035em;max-width:20ch}
+.credits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px;font-size:13px}
+.credits b{display:block;font-weight:700}
+@media(max-width:700px){.credits{grid-template-columns:1fr 1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+.two img,.one img{width:100%;height:100%;object-fit:cover}
+.two>*{aspect-ratio:4/5;overflow:hidden}
+.one{height:min(100svh,980px);overflow:hidden}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding-block:clamp(60px,8vw,120px);font-size:clamp(17px,1.4vw,20px)}
+.note b{font-size:14px}
+@media(max-width:700px){.note{grid-template-columns:1fr}}
+.story{height:430svh;position:relative}
+.s-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(16px,4vw,64px);align-items:center;padding-top:60px}
+.s-cap{position:relative;min-height:250px}
+.s-cap>div{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:all .5s}
+.s-cap>div.on{opacity:1;transform:none}
+.s-cap .n{font:900 clamp(70px,9vw,140px)/.8 Heebo,sans-serif;letter-spacing:-.05em;color:var(--ink);background:var(--hot);display:inline-block;padding:.08em .12em 0}
+.s-cap h3{font:900 clamp(30px,3.4vw,52px)/.95 Heebo,sans-serif;margin:12px 0}
+.s-frame{position:relative;aspect-ratio:16/10;background:#fff;overflow:hidden}
+.s-frame>img{position:absolute;inset:0;width:100%;height:100%}
+.s-plan{object-fit:contain;padding:3%}
+.s-lines{clip-path:inset(0 0 calc(100% - var(--draw,0%)) 0)}
+.s-color{opacity:var(--fill,0)}
+.s-r,.s-p{object-fit:cover;opacity:0}
+.s-bar{position:absolute;inset:auto 0 0 0;height:6px;background:var(--hot);transform-origin:right;transform:scaleX(var(--prog,0))}
+@media(max-width:800px){.s-stage{grid-template-columns:1fr;align-content:center}.s-cap{min-height:200px}}
+.vs{position:relative;aspect-ratio:16/9;overflow:hidden;user-select:none;touch-action:pan-y}
+.vs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vs .top-img{clip-path:inset(0 0 0 var(--x,50%))}
+.vs .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--hot);transform:translateX(-1.5px);pointer-events:none}
+.vs .knob::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--hot);display:grid;place-items:center;font-size:24px;font-weight:900}
+.vs .lb{position:absolute;top:14px}
+.vs input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.specs{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.specs li{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,2fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.specs b{font-weight:700}
+.next{display:block;background:var(--ink);color:var(--paper);padding-block:60px}
+.next small{font-weight:700}
+.next h2{font:900 clamp(60px,10vw,160px)/.85 Heebo,sans-serif;letter-spacing:-.05em;margin-top:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swap span,.strip .run{animation:none}.rise>span{transform:none;transition:none}}
+.creds .cr-l{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#work" id="skip">דילוג לתוכן הראשי</a>
+<header class="top">
+  <a class="pill logo" href="#home">אבי עדי עיצוב</a>
+  <a class="pill" href="#home" data-go="work">עבודות</a>
+  <a class="pill" href="#home" data-go="playbook">פלייבוק</a>
+  <a class="pill" href="#home" data-go="articles">מידע</a>
+  <a class="pill" href="#home" data-go="about">אודות</a>
+  <button type="button" class="pill" id="motion" aria-pressed="false" aria-label="עצירת תנועה ואנימציות" title="עצירת תנועה">⏸</button>
+  <a class="pill hot" href="#home" data-go="close" id="topcta">פותחים מקום?</a>
+</header>
+
+<main id="home" class="view on">
+  <section class="open pad">
+    <div class="reelbox"><video id="sr" src="vid/showreel.mp4" poster="vid/showreel.jpg" muted loop playsinline preload="none" aria-label="שואוריל הסטודיו"></video><span>שואוריל</span><button type="button" id="snd">הפעלת קול</button></div>
+    <h1 class="name" aria-label="אבי עדי">אבי עדי</h1>
+    <canvas class="sig" id="sigc" role="img" aria-label="חתימה של אבי עדי"></canvas><svg id="sigdata" style="display:none" aria-hidden="true" viewBox="44 132 150 76"><path d="M96.5 157.4 L96.4 157.0 L96.4 156.2 L96.5 155.7 L96.4 155.3 L96.0 154.7 L95.9 154.0 L95.2 152.9 L94.2 151.5 L93.4 149.9 L92.5 148.3 L91.2 146.7 L90.1 145.4 L88.9 144.1 L87.3 142.9 L85.6 141.9 L83.9 141.1 L81.7 140.5 L79.2 140.2 L76.5 140.0 L73.9 140.2 L71.3 140.8 L68.8 142.0 L66.0 143.9 L63.2 146.4 L60.5 149.8 L57.9 153.8 L55.7 158.4 L53.9 163.5 L52.6 169.0 L51.7 174.3 L51.3 179.2 L51.4 183.7 L52.0 187.4 L53.0 190.5 L54.6 192.6 L56.5 194.0 L58.7 194.8 L61.3 195.3 L64.4 195.5 L68.0 195.3 L72.6 194.1 L76.4 192.8 L80.0 191.0 L83.7 188.7 L87.2 185.8 L90.7 182.2 L93.6 178.4 L95.9 174.7 L97.9 171.0 L99.4 167.7 L100.0 164.7 L100.5 162.3 L100.5 160.7 L100.5 159.9 L100.5 159.6 L100.2 159.6 L100.1 159.9 L100.1 160.2 L99.8 161.0 L99.1 162.8 L98.5 165.7 L98.2 169.4 L98.2 173.2 L98.4 176.5 L99.1 179.3 L100.2 181.5 L101.0 183.3 L102.4 184.6 L104.1 185.5 L105.8 186.2 L107.4 186.5 L109.1 186.5 L110.9 186.1 L112.6 185.2 L114.0 184.0 L115.3 182.6 L116.6 181.4 L117.2 180.6 L118.0 179.9 L118.4 179.5 L118.6 179.5 L118.7 179.5 L118.7 179.9 L118.9 181.3 L119.5 183.1 L120.0 185.1 L120.4 186.6 L121.0 187.3 L121.7 187.6 L122.1 187.6 L122.9 187.6 L123.9 187.4 L125.4 186.5 L127.3 184.6 L129.1 182.6 L130.9 181.1 L132.4 180.1 L133.1 179.6 L133.4 179.4 L133.6 179.4 L133.8 179.4 L133.8 179.7 L133.8 180.5 L134.4 181.7 L135.2 183.1 L135.6 184.5 L136.2 185.6 L137.1 186.6 L138.0 187.1 L139.1 187.4 L139.8 187.7 L140.9 187.7 L142.2 187.7 L143.3 187.5 L144.4 187.3 L145.7 187.2 L146.9 187.0 L148.2 187.0 L149.2 186.8 L150.2 186.6 L150.7 186.5 L151.2 186.5 L151.4 186.5 L151.6 186.5 L151.8 186.5 L151.8 186.7 L152.0 187.0 L152.4 187.6 L152.9 188.4 L153.5 189.2 L154.3 189.9 L154.9 190.3 L155.5 190.6 L156.1 190.6 L156.6 190.6 L157.3 190.5 L158.0 190.2 L158.6 189.6 L159.2 189.1 L160.0 188.5 L160.5 187.9 L161.2 187.5 L162.0 187.1 L162.8 186.7 L163.5 186.3 L164.1 186.1 L164.5 186.0 L164.8 186.0 L165.0 186.0 L165.3 186.0 L165.8 186.0 L166.4 186.0 L166.9 186.0 L167.7 186.0 L168.6 186.0 L169.6 186.0 L170.5 186.0 L171.5 186.0 L172.6 186.0 L173.8 186.0 L174.8 185.9 L175.8 185.6 L176.8 185.2 L177.8 184.8 L178.5 184.5 L179.2 184.3 L179.6 184.1 L179.9 184.1 L180.1 184.1 L180.3 184.5 L180.6 185.2 L180.8 186.0 L180.8 187.0 L180.8 188.0 L181.0 189.0 L181.1 190.0 L181.1 191.1 L181.1 192.1 L181.9 194.4 L182.2 195.5 L182.7 196.5 L183.4 197.4 L184.1 198.3 L184.7 199.1 L185.2 199.8 L186.2 200.0 L186.5 200.0" pathLength="1"/><path class="dot" d="M181.6 156.7 L181.1 156.6 L179.9 156.0 L179.7 155.9 L180.0 155.9 L180.0 156.2 L180.7 156.7 L180.7 156.7" pathLength="1"/></svg>
+    <div>
+      <div class="is"><span>אבי עדי</span><span class="swap"><span><i>מתכנן מסעדות שעובדות.</i><i>מתחיל מהתוכנית.</i><i>מעצב בתי קפה ומאפיות.</i><i>מלווה עד הפתיחה.</i><i>מתכנן מסעדות שעובדות.</i></span></span></div>
+      <div class="open-foot"><span>תכנון ועיצוב לעסקי אוכל</span><span>מבשרת ציון · כל הארץ</span><span>גללו ↓</span></div>
+    </div>
+  </section>
+
+  <section class="states pad" aria-label="מי אנחנו">
+    <div id="states"></div>
+    <div class="who" role="group" aria-label="מי אתם?">אני:
+      <button data-door="owner" aria-pressed="true">פותח עסק אוכל</button>
+      <button data-door="pro" aria-pressed="false">מהתחום</button>
+      <button data-door="fan" aria-pressed="false">אוהב עיצוב</button>
+    </div>
+  </section>
+
+  <div class="flow" id="flow" style="display:flex;flex-direction:column">
+    <section id="door-intro" class="pad"><div class="di" id="di"></div></section>
+    <section id="work">
+      <a class="feature" href="#ethos" aria-label="Ethos, כניסה לפרויקט">
+        <img src="img/hero0.jpg" alt="Ethos, בית קפה בהר חוצבים">
+        <div class="tag-block"><b>עבודות</b><div><h2>מסעדות, בתי קפה, ברים, מעדניות וחנויות</h2><div class="filters" id="filters"></div></div></div>
+        <span class="cap">Ethos · הר חוצבים, ירושלים · לחצו לכניסה ←</span>
+      </a>
+      <div class="grid pad" id="grid"></div>
+      <div class="strip" aria-hidden="true"><div class="run" id="strip"></div></div>
+    </section>
+
+    <section id="reels">
+      <div class="reels pad" aria-label="רילסים">
+        <div class="reels-h"><h2>רילסים</h2><a href="https://www.instagram.com/aviadidesign/" target="_blank" rel="noopener">עוד באינסטגרם ‎@aviadidesign ←</a></div>
+        <div class="rrow">
+          <div class="rcard"><div class="v"><video src="vid/pablo.mp4" poster="vid/pablo.jpg" muted loop playsinline preload="none" aria-label="פבלו: הדמיה מול מציאות"></video></div><b>פבלו</b><small>הדמיה מול מציאות · שוק מחנה יהודה</small></div>
+          <div class="rcard"><div class="v"><video src="vid/spati.mp4" poster="vid/spati.jpg" muted loop playsinline preload="none"></video></div><b>SPÄTI</b><small>קונספט עיצוב, נס ציונה</small></div>
+          <div class="rcard"><div class="v"><video src="vid/chavale.mp4" poster="vid/chavale.jpg" muted loop playsinline preload="none"></video></div><b>חבהל'ה</b><small>מסקיצה להדמיה</small></div>
+          <div class="rcard"><div class="v"><video src="vid/sheikh.mp4" poster="vid/sheikh.jpg" muted loop playsinline preload="none"></video></div><b>מפגש השייח׳</b><small>סניף שער בנימין</small></div>
+          <div class="rcard"><div class="v"><video src="vid/candy.mp4" poster="vid/candy.jpg" muted loop playsinline preload="none"></video></div><b>עולם הממתקים</b><small>BIG טבריה</small></div>
+          <div class="rcard"><div class="v"><video style="object-fit:contain;background:#000" src="vid/arais.mp4" poster="vid/arais.jpg" muted loop playsinline preload="none"></video></div><b>עראיס מחנה יהודה · ירושלים</b><small>פתח תקווה · חשיפת פרויקט</small></div>
+        </div>
+      </div>
+    </section>
+    <section id="playbook" class="pad">
+      <div class="pb-h"><span>הפלייבוק שלנו</span><span class="steps-ico" id="ico"></span></div>
+      <div class="proc" aria-label="מתוך תהליך העבודה">
+        <div class="prow"><figure><img src="img/pr00.jpg" alt="תוכנית העמדה, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית העמדה</b> · Ethos</figcaption></figure><figure><img src="img/pr01.jpg" alt="סקיצה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>סקיצה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr02.jpg" alt="תוכנית העמדה, SPÄTI" loading="lazy" width="389" height="400"><figcaption><b>תוכנית העמדה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr03.jpg" alt="פלטת חומרים, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>פלטת חומרים</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr04.jpg" alt="מודל תלת-ממדי, SPÄTI" loading="lazy" width="1323" height="400"><figcaption><b>מודל תלת-ממדי</b> · SPÄTI</figcaption></figure><figure><img src="img/pr05.jpg" alt="סקיצה, חבהל'ה" loading="lazy" width="225" height="400"><figcaption><b>סקיצה</b> · חבהל'ה</figcaption></figure><figure><img src="img/pr06.jpg" alt="תוכנית ריצוף, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית ריצוף</b> · Ethos</figcaption></figure><figure><img src="img/pr07.jpg" alt="הדמיה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>הדמיה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr08.jpg" alt="פרט נגרות, SPÄTI" loading="lazy" width="549" height="400"><figcaption><b>פרט נגרות</b> · SPÄTI</figcaption></figure><figure><img src="img/pr00.jpg" alt="תוכנית העמדה, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית העמדה</b> · Ethos</figcaption></figure><figure><img src="img/pr01.jpg" alt="סקיצה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>סקיצה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr02.jpg" alt="תוכנית העמדה, SPÄTI" loading="lazy" width="389" height="400"><figcaption><b>תוכנית העמדה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr03.jpg" alt="פלטת חומרים, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>פלטת חומרים</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr04.jpg" alt="מודל תלת-ממדי, SPÄTI" loading="lazy" width="1323" height="400"><figcaption><b>מודל תלת-ממדי</b> · SPÄTI</figcaption></figure><figure><img src="img/pr05.jpg" alt="סקיצה, חבהל'ה" loading="lazy" width="225" height="400"><figcaption><b>סקיצה</b> · חבהל'ה</figcaption></figure><figure><img src="img/pr06.jpg" alt="תוכנית ריצוף, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית ריצוף</b> · Ethos</figcaption></figure><figure><img src="img/pr07.jpg" alt="הדמיה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>הדמיה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr08.jpg" alt="פרט נגרות, SPÄTI" loading="lazy" width="549" height="400"><figcaption><b>פרט נגרות</b> · SPÄTI</figcaption></figure></div>
+        <div class="prow rev"><figure><img src="img/pr09.jpg" alt="מהמודל לסקיצה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>מהמודל לסקיצה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr10.jpg" alt="הדמיה, חבהל'ה" loading="lazy" width="225" height="400"><figcaption><b>הדמיה</b> · חבהל'ה</figcaption></figure><figure><img src="img/pr11.jpg" alt="תוכנית תאורה, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית תאורה</b> · Ethos</figcaption></figure><figure><img src="img/pr12.jpg" alt="תוכניות עבודה, SPÄTI" loading="lazy" width="373" height="400"><figcaption><b>תוכניות עבודה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr13.jpg" alt="מודל חזית, SPÄTI" loading="lazy" width="1323" height="400"><figcaption><b>מודל חזית</b> · SPÄTI</figcaption></figure><figure><img src="img/pr14.jpg" alt="מקרוב, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>מקרוב</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr15.jpg" alt="תוכנית העמדה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>תוכנית העמדה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr16.jpg" alt="הדמיה, SPÄTI" loading="lazy" width="536" height="400"><figcaption><b>הדמיה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr17.jpg" alt="קונספט, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>קונספט</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr09.jpg" alt="מהמודל לסקיצה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>מהמודל לסקיצה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr10.jpg" alt="הדמיה, חבהל'ה" loading="lazy" width="225" height="400"><figcaption><b>הדמיה</b> · חבהל'ה</figcaption></figure><figure><img src="img/pr11.jpg" alt="תוכנית תאורה, Ethos" loading="lazy" width="566" height="400"><figcaption><b>תוכנית תאורה</b> · Ethos</figcaption></figure><figure><img src="img/pr12.jpg" alt="תוכניות עבודה, SPÄTI" loading="lazy" width="373" height="400"><figcaption><b>תוכניות עבודה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr13.jpg" alt="מודל חזית, SPÄTI" loading="lazy" width="1323" height="400"><figcaption><b>מודל חזית</b> · SPÄTI</figcaption></figure><figure><img src="img/pr14.jpg" alt="מקרוב, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>מקרוב</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr15.jpg" alt="תוכנית העמדה, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>תוכנית העמדה</b> · מפגש השייח׳</figcaption></figure><figure><img src="img/pr16.jpg" alt="הדמיה, SPÄTI" loading="lazy" width="536" height="400"><figcaption><b>הדמיה</b> · SPÄTI</figcaption></figure><figure><img src="img/pr17.jpg" alt="קונספט, מפגש השייח׳" loading="lazy" width="712" height="400"><figcaption><b>קונספט</b> · מפגש השייח׳</figcaption></figure></div>
+      </div>
+      <div id="steps"></div>
+    </section>
+    <section id="articles" class="pad">
+      <div class="reels-h" style="padding-top:60px"><h2>מידע ומאמרים</h2><div class="filters" id="afilters"></div></div>
+      <div class="arts" id="arts"></div>
+      <p class="note" style="font-size:13px;color:var(--mute);margin:14px 0 60px">רוב המאמרים בכתיבה. הכותרות הן הצעה ראשונה.</p>
+    </section>
+    <section id="faq" class="pad door-block">
+      <div class="pb-h"><span>שאלות שמסעדנים שואלים אותנו</span></div>
+      <div class="faq">
+        <details open><summary>מטפלים גם ברישוי העסק?</summary><p>כן. אנחנו מכינים את תוכניות ההגשה, עובדים עם יועצי האינסטלציה, הקונסטרוקציה, המיגון, הנגישות והבטיחות, ומלווים מול הרשויות עד האישור. אבי עדי הוא גם מורשה נגישות מוסמך, כך שדרישות הנגישות נכנסות לתוכנית כבר מהשלב הראשון, ולא מתגלות בסוף כתיקון.</p></details>
+        <details><summary>אפשר להזמין רק תכנון, בלי ליווי?</summary><p>כן. יש לקוחות שלוקחים מאיתנו רק תוכנית העמדה או סט תוכניות לקבלן, ויש שמלווים איתנו עד הפתיחה. ההצעה נבנית לפי מה שאתם צריכים.</p></details>
+        <details><summary>עובדים גם מחוץ לירושלים?</summary><p>כן. הסטודיו במבשרת ציון, והפרויקטים שלנו בכל הארץ, מהצפון ועד אילת.</p></details>
+        <details><summary>מה להביא לפגישה הראשונה?</summary><p>מידות או תוכנית של הנכס אם יש, את הקונספט והתפריט, ותקציב משוער. אם עוד אין נכס, אפשר לבוא גם עם רעיון בלבד.</p></details>
+        <details><summary>כמה זמן לוקח התכנון?</summary><p>תלוי בגודל המקום ובמורכבות. בפגישה הראשונה אנחנו נותנים לוח זמנים מסודר לכל שלב.</p></details>
+      </div>
+    </section>
+    <section id="pro" class="pad door-block">
+      <div class="pb-h"><span>לאנשי המקצוע</span></div>
+      <div class="ab">
+        <div><p class="lead-q" style="font:900 clamp(30px,3.6vw,56px)/1 Heebo,sans-serif;letter-spacing:-.035em">תוכניות שקבלן יכול לבנות מהן.</p>
+        <p style="font-size:clamp(17px,1.4vw,20px)">כל פרויקט יוצא עם סט מלא: העמדה, ריצוף, תאורה, תקרה, חשמל, אינסטלציה, גז, מיזוג, מנדף, נגרות ונירוסטה, ופרטי ביצוע עד רמת הבורג. מעצבים, אדריכלים, קבלנים וספקים שעובדים איתנו מקבלים תוכניות ברורות ואיש קשר אחד.</p>
+        <a class="send" id="pro-wa" href="#" target="_blank" rel="noopener" style="margin-top:10px">שיתוף פעולה בוואטסאפ ←</a></div>
+        <ul class="specs"><li><b>העמדה</b><span>מטבח, דלפק, ישיבה וזרימת עבודה</span></li><li><b>מערכות</b><span>חשמל, אינסטלציה, גז, מיזוג, מנדף</span></li><li><b>גמרים</b><span>ריצוף, תקרה, תאורה, חיפויים</span></li><li><b>נגרות ונירוסטה</b><span>דלפקים, ויטרינות, פרטי ביצוע</span></li><li><b>רישוי</b><span>תוכניות הגשה עם היועצים</span></li></ul>
+      </div>
+      <div class="pcase" id="pcase">
+        <div class="pc-h"><small>מקרה לדוגמה</small><h3>דלפק המסעדה בהיכל התרבות, פסגת זאב</h3><p>מה מקבל מי שעובד איתנו: תוכנית מידות לכל עמדה, הדמיה שמראה את החומרים, ומפרט כמויות עם הערכת עלויות לכל סעיף.</p></div>
+        <div class="pc-g">
+          <figure class="pc-plan"><img src="img/hp_plan.jpg" alt="תוכנית דלפק עם מידות: קופה, תצוגת מאפים, תצוגת כריכים, מכונת קפה, כיור שירות ובלנדרים" loading="lazy"><figcaption>תוכנית הדלפק: כל עמדה במקומה ובמידה.</figcaption></figure>
+          <figure><img src="img/hp_r2.jpg" alt="הדמיה: דלפק ירוק מעוגל עם פס פליז, מידוף פליז תלוי ותקרת עץ" loading="lazy"><figcaption>ההדמיה</figcaption></figure>
+          <figure><img src="img/hp_r1.jpg" alt="הדמיה: מבט על הדלפק מהכניסה, חלונות לנוף" loading="lazy"><figcaption>מבט מהכניסה</figcaption></figure>
+        </div>
+        <ul class="specs pc-s">
+          <li><b>נגרות</b><span>גוף דלפק מסנדוויץ' בירץ בצבע אפוקסי, לפי תוכנית</span></li>
+          <li><b>מידוף</b><span>מידוף פליז מעל הנגרות, לפי מפרט</span></li>
+          <li><b>משטח</b><span>שיש עליון על הנגרות, לפי מפרט</span></li>
+          <li><b>נירוסטה וקירור</b><span>שש יחידות, כולל מקרר תצוגה ומקרר מגירות</span></li>
+          <li><b>מערכות</b><span>נקודות מים וניקוז, שקעי כוח, ארון חשמל משני והזנות תאורה</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="fan" class="pad door-block">
+      <div class="fan-box"><p>כל שבוע מאחורי הקלעים: סקיצות, הדמיות, אתרי בנייה ופתיחות.</p><a class="send" href="https://www.instagram.com/aviadidesign/" target="_blank" rel="noopener">עקבו ב-‎@aviadidesign ←</a></div>
+    </section>
+  </div>
+
+  <section class="press pad" id="press">
+    <div class="reels-h"><h2>כתבו עלינו</h2><span class="mute">טלוויזיה, אינטרנט ורשתות</span></div>
+    <div class="pod">
+      <div class="pod-t"><small>פודקאסט עסקים</small><h3>אבי עדי מדבר על עיצוב שמחזיק עסק</h3>
+        <p>למה מסעדה נכשלת או מצליחה כבר בשלב התכנון, למה כל עסק צריך קונספט, איך תכנון חוסך כוח אדם, ומה הסיפור מאחורי מזקקת Thinkers בשוק מחנה יהודה.</p>
+        <a class="btn" href="https://youtu.be/7D9ECKtvCFI" target="_blank" rel="noopener" style="margin:4px 0 12px">לפרק המלא ביוטיוב · 22 דק׳ ←</a>
+        <p class="mute" style="font-size:13px">לחיצה על סרטון מפעילה את הקול.</p></div>
+      <div class="pod-row" id="podrow">
+        <figure><video src="vid/pod0.mp4" poster="vid/pod0.jpg" muted loop playsinline preload="none" aria-label="קטע מהפודקאסט: תכנון נכון יכול להציל מסעדה מכישלון"></video><figcaption>תכנון נכון יכול להציל מסעדה מכישלון</figcaption></figure>
+        <figure><video src="vid/pod1.mp4" poster="vid/pod1.jpg" muted loop playsinline preload="none" aria-label="קטע מהפודקאסט: הסוד: קונספט שמחזיק עסק"></video><figcaption>הסוד: קונספט שמחזיק עסק</figcaption></figure>
+        <figure><video src="vid/pod2.mp4" poster="vid/pod2.jpg" muted loop playsinline preload="none" aria-label="קטע מהפודקאסט: רשת אסייתית: יעילות וחיסכון בכוח אדם"></video><figcaption>רשת אסייתית: יעילות וחיסכון בכוח אדם</figcaption></figure>
+        <figure><video src="vid/pod3.mp4" poster="vid/pod3.jpg" muted loop playsinline preload="none" aria-label="קטע מהפודקאסט: Thinkers: מזקקה בלב שוק מחנה יהודה"></video><figcaption>Thinkers: מזקקה בלב שוק מחנה יהודה</figcaption></figure>
+      </div>
+    </div>
+    <div class="pr-g">
+      <a class="pr-c pr-main" href="https://www.youtube.com/watch?v=k_epxTg_rPM" target="_blank" rel="noopener">
+        <div class="pr-v"><span class="pr-play" aria-hidden="true">▶</span><span class="pr-dur">4:48</span></div>
+        <small>וידאו · ארכדיבי · דצמבר 2019</small>
+        <h3>"מעצבים שיפוץ", עונה 2, פרק 1: אבי עדי</h3>
+        <p>פרק בסדרת הווידאו של ארכדיבי, אינדקס אנשי המקצוע לבנייה ושיפוץ.</p>
+      </a>
+      <a class="pr-c" href="https://www.foodis.co.il/%D7%9E%D7%A7%D7%93%D7%A9-%D7%94%D7%99%D7%99%D7%9F-%D7%A9%D7%9C-%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D/" target="_blank" rel="noopener">
+        <small>כתבה · אכול ושאטו · נובמבר 2017</small>
+        <h3>"מקדש היין של ירושלים"</h3>
+        <p>על The Wine Temple במושבה הגרמנית, והעיצוב שמכבד את המבנה הטמפלרי.</p><span class="pr-go">לקריאה ←</span>
+      </a>
+      <a class="pr-c" href="https://www.instagram.com/reel/C52xTCTI_h-/" target="_blank" rel="noopener">
+        <small>אינסטגרם · שיש דן · אפריל 2024</small>
+        <h3>שיחה עם בר שטיינר משיש דן</h3>
+        <p>על דוכן מזון מהיר שעיצבנו ובנינו יחד, ועל חומרים בעיצוב מסחרי.</p><span class="pr-go">לצפייה ←</span>
+      </a>
+      <a class="pr-c" href="https://www.instagram.com/reel/CuSUnitIO-d/" target="_blank" rel="noopener">
+        <small>אינסטגרם · יולי 2023</small>
+        <h3>שיחה עם אבי עדי על תכנון ועיצוב מסחרי</h3>
+        <p>מסעדות, בתי קפה ועסקי אוכל.</p><span class="pr-go">לצפייה ←</span>
+      </a>
+      <a class="pr-c" href="https://www.facebook.com/StudioLightingJerusalem/videos/1243848093208079/" target="_blank" rel="noopener">
+        <small>פייסבוק · סטודיו לייטינג · ינואר 2023</small>
+        <h3>שיתוף פעולה בעיצוב תאורה</h3>
+        <p>סטודיו לייטינג ירושלים על פרויקט משותף.</p><span class="pr-go">לצפייה ←</span>
+      </a>
+    </div>
+  </section>
+  <section class="about pad" id="about">
+    <div class="about-h"><h2 class="rise"><span>אודות</span></h2><span>סטודיו לתכנון ועיצוב עסקי אוכל · מבשרת ציון</span></div>
+    <div class="ab">
+      <div class="portrait"><img src="img/avi.jpg" alt="אבי עדי"></div>
+      <div>
+        <p class="lead-q">אני אבי עדי. אני מתכנן ומעצב מקומות שאנשים אוכלים בהם.</p>
+        <p>מסעדות, בתי קפה, מאפיות, ברים, רשתות וחנויות. כל פרויקט מתחיל אצלי באותה שאלה: איך המקום הזה יעבוד ביום עמוס. איפה עומד המטבח, איך זז התור, איך מגיע המגש לשולחן. רק אחרי שהתוכנית עובדת, מגיעים החומרים, האור והאווירה.</p>
+        <p>הסטודיו נמצא במבשרת ציון, ואנחנו עובדים בכל הארץ. אנחנו מלווים כל פרויקט מתוכנית ההעמדה, דרך ההדמיות ותוכניות העבודה, ועד רישוי העסק והפיקוח באתר, עם יועצים קבועים לאינסטלציה, קונסטרוקציה, מיגון, נגישות ובטיחות.</p>
+        <div class="team">
+          <div><b>אבי עדי</b>מייסד, מתכנן ומעצב</div>
+          <div><b>תמר</b>מעצבת</div>
+          <div><b>נעמי</b>מעצבת</div>
+        </div>
+        <ul class="creds">
+          <li><b>M.Des</b><span>תואר שני בעיצוב תעשייתי, בצלאל אקדמיה לאמנות ועיצוב, 2021. פרויקט הגמר: "טקס זיכרון", פלטפורמה לבחירת טקסי פרידה. <a class="cr-l" href="https://www.mdesgrad.bezalel.ac.il/graduates2022-he/avi-adi" target="_blank" rel="noopener">לעמוד הבוגר ←</a></span></li>
+          <li><b>B.Des</b><span>תואר ראשון בעיצוב תעשייתי, בצלאל, 2008. פרויקט הגמר, ספרייה מתיבות שמשולבים בה כיסאות ושולחן, פורסם במגזין Redesign. <a class="cr-l" href="https://www.flickr.com/photos/redesign/2667887110" target="_blank" rel="noopener">לפרסום ←</a></span></li>
+          <li><b>הנדסאי</b><span>הנדסאי אדריכלות, 2000</span></li>
+          <li><b>נגישות</b><span>מורשה נגישות מוסמך</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="beliefs">
+      <div><b>התוכנית <i>קודם</i>.</b><p class="mute">מקום יפה שלא עובד בעומס הוא מקום יקר. כל החלטה עיצובית יושבת על תוכנית שעובדת.</p></div>
+      <div><b>מה שבהדמיה, <i>נבנה</i>.</b><p class="mute">אנחנו מלווים עד הפתיחה, כדי שמה שהלקוח אישר על המסך יהיה מה שהוא מקבל.</p></div>
+      <div><b>הכול <i>תחת קורת גג אחת</i>.</b><p class="mute">תכנון, עיצוב, הדמיות, תוכניות עבודה, רישוי ופיקוח. איש קשר אחד מההתחלה ועד הסוף.</p></div>
+    </div>
+    <div class="circle">עבדנו עם: <span class="tag">מסעדות</span><span class="tag">בתי קפה</span><span class="tag">מאפיות</span><span class="tag">ברים ומזקקות</span><span class="tag">מעדניות</span><span class="tag">רשתות וזכיינים</span><span class="tag">חנויות</span><span class="tag">מבני ציבור</span></div>
+  </section>
+
+  <section class="close pad" id="close">
+    <h2 class="rise"><span id="c1">פותחים</span></h2><h2 class="rise"><span id="c2">מקום?</span></h2>
+    <form class="lead" id="lead">
+      <label for="q1">מה פותחים
+        <select id="q1"><option>מסעדה</option><option>בית קפה</option><option>מאפייה</option><option>המבורגרייה</option><option>בר</option><option>חנות</option><option>משהו אחר</option></select></label>
+      <label for="q2">איפה
+        <select id="q2"><option>ירושלים והסביבה</option><option>תל אביב והמרכז</option><option>השפלה</option><option>הצפון</option><option>הדרום</option></select></label>
+      <label for="q3">באיזה שלב
+        <select id="q3"><option>רק רעיון</option><option>כבר יש נכס</option><option>הנכס בשיפוץ</option><option>סניף נוסף לרשת</option></select></label>
+      <a class="send" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ ←</a>
+    </form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="foot">
+      <div>סטודיו<br><span>האורן 35, מבשרת ציון<br>א׳–ה׳</span></div>
+      <div>מייל<br><span>aviadidesign@gmail.com</span></div>
+      <div>אינסטגרם<br><span>‎@aviadidesign</span></div>
+      <div>וואטסאפ<br><span><a href="https://wa.me/972545999273" dir="ltr">054-599-9273</a></span></div>
+    </div>
+    <p class="legal"><a href="#nagishut">הצהרת נגישות</a> · © אבי עדי עיצוב</p>
+  </section>
+</main>
+
+<main id="a-open" class="view art-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">מידע ומאמרים · למסעדנים</small>
+      <h1>פותחים מסעדה: כל השלבים</h1>
+      <p class="lede">מבחירת הנכס, דרך תוכנית ההעמדה ועד ההדמיות. מה חשוב בכל שלב, ולמה הכול מתחיל בתוכנית.</p>
+      <p class="by">אבי עדי · <i>טיוטה לבדיקה</i></p>
+    </header>
+    <div class="one"><img src="img/hero2.jpg" alt="Ethos: האולם והדלפק"></div>
+    <div class="ab-body pad">
+      <section><span class="sn">01</span><h2>הנכס: ההחלטה הראשונה והחשובה</h2>
+        <p>שכירות של נכס לעסק מזון היא נקודת ההתחלה, ואחת ההחלטות הכי משמעותיות בדרך. הנכס צריך לעמוד בתקנים, והמבנה שלו צריך לאפשר תכנון חכם.</p>
+        <p>לכל עסק מזון יש שטחים שהוא חייב לעמוד בהם לפי חוק. לכן כדאי לבדוק את הנכס מהזווית הזאת עוד לפני שמתחייבים אליו.</p>
+      </section>
+      <figure class="af paper"><img src="img/plan_lines.png" alt="תוכנית קווית של נכס" loading="lazy"><figcaption>הקווים הראשונים: קירות, פתחים ומידות.</figcaption></figure>
+      <section><span class="sn">02</span><h2>נכון עסקית, לפי האזור והתקנים</h2>
+        <p>נכס טוב הוא נכס שמאפשר לתכנן מקום שנכון לנו עסקית: מתאים לאזור, לקהל ולסוג העסק, ועומד בתקנים. רק כשיש נכס כזה מתחילים לתכנן.</p>
+      </section>
+      <blockquote class="pq">עסק מזון הוא כמו מכונות במפעל: כל החלקים חייבים להיות מדויקים.</blockquote>
+      <section><span class="sn">03</span><h2>תוכנית ההעמדה: הבסיס להכול</h2>
+        <p>בשלב הזה מתכננים חלוקות נכונות וחכמות מבחינה תפעולית: חלוקות שחוסכות כוח אדם ומייצרות תנועה רציפה בין המטבח, הדלפק והאורחים.</p>
+        <p>התוכנית היא הבסיס להכול, והיא חייבת להיות מדויקת לנו במאה אחוז. ממשיכים הלאה רק אחרי שכל התרחישים מתגשמים בה כמו שצריך.</p>
+      </section>
+      <blockquote class="pq2">"חללים שלא מתוכננים נכון בין אזורי צלייה, טיגון ובישול לבין הוצאת המנות יכולים לגרום לבזבוז של כוח אדם, ובמצטבר להפסדים לעסק."<cite>אבי עדי, מתוך הפודקאסט</cite></blockquote>
+      <figure class="af paper"><img src="img/plan_color.png" alt="תוכנית העמדה צבעונית" loading="lazy"><figcaption>תוכנית העמדה: ירוק לעמדות העבודה, ורוד לאורחים.</figcaption></figure>
+      <section><span class="sn">04</span><h2>מפרטים ותוכניות</h2>
+        <p>כשתוכנית ההעמדה סגורה, מפרטים אותה: תוכניות, פרטים ומפרטים שמתרגמים את ההחלטות למשהו שאפשר לבנות.</p>
+      </section>
+      <figure class="af paper"><img src="img/st4.jpg" alt="גיליון פרטי נגרות" loading="lazy"><figcaption>פרטי נגרות מתוך סט תוכניות.</figcaption></figure>
+      <section><span class="sn">05</span><h2>הדמיות: חומרים ועיצוב</h2>
+        <p>על בסיס התוכנית מבצעים הדמיות עם החומרים והעיצוב המתאימים, ורואים את המקום לפני שבונים אותו.</p>
+      </section>
+      <div class="vs2"><figure><img src="img/st_render.jpg" alt="הדמיה של Ethos" loading="lazy"><figcaption>הדמיה</figcaption></figure><figure><img src="img/st_photo.jpg" alt="Ethos אחרי הביצוע" loading="lazy"><figcaption>אחרי הביצוע</figcaption></figure></div>
+      <section class="nextst"><h2>ומשם?</h2>
+        <p>אחרי ההדמיות מגיעים תוכניות העבודה, הרישוי, הפיקוח והפתיחה. אפשר לראות אותם שלב אחרי שלב בפלייבוק.</p>
+        <p class="acta"><a class="btn" href="#home" data-go="playbook">לפלייבוק</a> <a class="btn ghost" href="#home" data-go="close">דברו איתנו</a></p>
+      </section>
+    </div>
+  </article>
+</main>
+<main id="a-lic" class="view art-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">מידע ומאמרים · למסעדנים</small>
+      <h1>רישוי עסק: לא מוותרים עד החתימה</h1>
+      <p class="lede">התהליך מול משרד הבריאות יכול להיות ארוך. כך ליווינו את פלאפל בר אילן בפסגת זאב, ירושלים, מההגשה הראשונה ועד התוכנית החתומה.</p>
+      <p class="by">אבי עדי · <i>טיוטה לבדיקה</i></p>
+    </header>
+    <div class="ab-body pad">
+      <section><span class="sn">01</span><h2>מה מגישים</h2>
+        <p>את הבקשה מגישים כגרמושקה: גיליון אחד שמרכז את כל מה שהבודקים צריכים לראות. תרשים סביבה, תרשים מגרש בקנה מידה 1:250, תוכנית העסק בקנה מידה 1:50, חתכים, תוכנית המחסן ופרשה טכנית שמתארת איך העסק עובד.</p>
+      </section>
+      <figure class="af paper"><img src="img/lic_fba_plan.jpg" alt="תוכנית העסק לרישוי, פלאפל בר אילן" loading="lazy"><figcaption>תוכנית העסק כפי שנחתמה: לכל מקרר, כיור ומדור יש מקום ותפקיד מסומן.</figcaption></figure>
+      <section><span class="sn">02</span><h2>סבב אחרי סבב</h2>
+        <p>הגשנו את התוכנית באפריל 2026. מכאן התחילו סבבים של הערות, ובכל סבב חזרנו עם תוכנית מעודכנת ופרשה טכנית מעודכנת שעונות על כל ההערות, אחת אחת.</p>
+        <p>כשהתשובות התעכבו, לא חיכינו בצד. עקבנו, שלחנו תזכורות והרמנו טלפון, עד שהתיק המשיך להתקדם.</p>
+      </section>
+      <section><span class="sn">03</span><h2>לכל הערה יש פתרון</h2>
+        <p>ההערות לא היו על העיצוב. הן היו על המסלול של כל מוצר בעסק, מהכניסה ועד ההגשה. כך ענינו עליהן:</p>
+        <ul class="al">
+          <li><b>איפה בדיוק המחסן?</b> צילמנו סרטון שמראה את הדרך אליו, והוספנו כתובת מדויקת לפרשה.</li>
+          <li><b>אין חלונות, איך מאווררים?</b> סימנו ונטה בתוכנית.</li>
+          <li><b>איפה שומרים מוצרים קפואים?</b> הוספנו מקפיא במחסן ומקרר למוצרים בתהליך מתחת לאזור הצלייה.</li>
+          <li><b>מאיפה מגיעים הירקות החתוכים?</b> צירפנו לפרשה את פרטי הספק והמוצרים.</li>
+          <li><b>האם יש טיפול בבשר ובעוף?</b> בעל העסק חתם על הצהרה, ושילבנו אותה בתוכנית עצמה.</li>
+          <li><b>חסר מדור ירקות?</b> איחדנו את מדור העוף והבקר, ובשטח שהתפנה תכננו מדור ירקות.</li>
+        </ul>
+      </section>
+      <blockquote class="pq">לא מוותרים על אף הערה. כל שאלה מקבלת תשובה בתוכנית.</blockquote>
+      <section><span class="sn">04</span><h2>התוצאה: תוכנית חתומה</h2>
+        <p>בנובמבר 2026 משרד הבריאות חתם על התוכנית. היא אושרה בתנאים שמתאימים בדיוק לאופן שבו העסק עובד, ושעליהם עבדנו לאורך כל הדרך.</p>
+      </section>
+    </div>
+    <section class="lic-g">
+      <div class="pad"><h2>תוכניות רישוי שאושרו</h2><p class="mute">גיליון הרישוי המלא. גוללים לצדדים.</p></div>
+      <div class="lic-row" id="licrow"><img src="img/lic_fba_full.jpg" alt="גרמושקת רישוי עסק מלאה, פלאפל בר אילן" loading="lazy"></div>
+      <p class="pad mute" style="font-size:13px">פלאפל בר אילן, פסגת זאב · נחתם בנובמבר 2026. תוכניות נוספות יעלו בקרוב.</p>
+    </section>
+    <div class="ab-body pad" style="padding-top:20px"><section class="nextst"><h2>פותחים עסק אוכל?</h2>
+      <p>אנחנו מלווים את הרישוי כחלק מהתכנון, מההגשה ועד החתימה.</p>
+      <p class="acta"><a class="btn" href="#home" data-go="close">דברו איתנו</a> <a class="btn ghost" href="#a-open">פותחים מסעדה: כל השלבים</a></p></section></div>
+  </article>
+</main>
+<main id="a-fail" class="view art-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">מידע ומאמרים · למסעדנים</small>
+      <h1>חצי מהמסעדות נסגרות. זה לא חייב להיות הימור</h1>
+      <p class="lede">אחרי 18 שנה של תכנון ועיצוב עסקי אוכל, אני כבר לא רואה בפתיחת מסעדה הימור. כשעושים את הדברים כמו שצריך, הסיכוי להצליח דווקא גבוה.</p>
+      <p class="by">אבי עדי</p>
+    </header>
+    <div class="one"><img src="img/gf/p0.jpg" alt="גאפן פתח תקווה: האולם"></div>
+    <div class="ab-body pad">
+      <section><span class="sn">01</span><h2>הנתון שכולם מכירים</h2>
+        <p>הנתון חוזר שוב ושוב: לפחות מחצית מהמסעדות החדשות לא שורדות. הרבה אנשים מסיקים מזה שפתיחת מסעדה היא הימור.</p>
+        <p>אני רואה את זה אחרת. ברוב המקרים הכישלון לא מגיע משום מקום. הוא מתחיל בהחלטות שהתקבלו לפני הפתיחה: איפה, מה מגישים, ואיך המקום מתוכנן לעבוד.</p>
+      </section>
+      <blockquote class="pq2">"אם עושים את הדברים כמו שצריך, הסיכוי של מסעדה להצליח הוא דווקא גבוה."<cite>אבי עדי, מתוך הפודקאסט</cite></blockquote>
+      <section><span class="sn">02</span><h2>מיקום נכון</h2>
+        <p>מסעדה ברחוב שמסתמכת על עוברי אורח, מסעדה בקניון ומסעדה בקמפוס הן שלושה עסקים שונים. לכל אחת קהל אחר, שעות עומס אחרות וצורך אחר. המיקום קובע את הקונספט, ולא להפך.</p>
+      </section>
+      <section><span class="sn">03</span><h2>תפריט מצומצם וקולע</h2>
+        <p>לא מגוון רחב מדי, אלא מגוון מצומצם שהלקוח מבין מיד מה הוא מקבל. כשמנסים להוסיף עוד ועוד מנות רק כדי לתפוס עוד קהל, הלקוח מזהה את זה. פסטה רוזה, סושי, בורקס וארוחת בוקר באותו תפריט זה בסוף יריה ברגל.</p>
+        <p>הקהל בישראל רוצה התמחות. מסעדה אסייתית שהיא יפנית ולא "קצת מהכול", מסעדה תאילנדית שהיא באמת תאילנדית. לשם הולך עולם המסעדנות, גם בדוכני רחוב וגם במסעדות ישיבה.</p>
+      </section>
+      <figure class="af"><img src="img/gf/p3.jpg" alt="גאפן פתח תקווה" loading="lazy"><figcaption>גאפן פתח תקווה: קונספט יפני מדויק, מהתפריט ועד החומרים.</figcaption></figure>
+      <section><span class="sn">04</span><h2>תכנון שעובד בעומס</h2>
+        <p>כאן אני נכנס לתמונה. תכנון לא נכון בין אזורי הטיגון, הצלייה והבישול לבין הוצאת המנות מייצר עומס על העובדים ומבזבז כוח אדם. במצטבר זה מה שמכניס עסקים להפסדים.</p>
+        <p>תכנון נכון עושה את ההפך: פחות ידיים לאותה עבודה, שירות מהיר יותר, ויותר אורחים שהמקום יכול להכיל ולשרת היטב.</p>
+      </section>
+      <blockquote class="pq">עסק מזון הוא כמו מכונות במפעל: כל החלקים חייבים להיות מדויקים.</blockquote>
+      <section><span class="sn">05</span><h2>נראות שהולמת את המנות</h2>
+        <p>העיצוב צריך לדבר את השפה של האוכל. שווארמה לא צריכה זהבים ונצנצים, ומסעדה יפנית צריכה להרגיש יפנית. כשהמקום, המנות והמיתוג מספרים אותו סיפור, הלקוח מרגיש שהוא נכנס למקום מיוחד, וחוזר.</p>
+      </section>
+      <section class="nextst"><h2>מתכננים לפתוח?</h2>
+        <p>הכי טוב לדבר לפני שחותמים על נכס. כך אפשר לבדוק אותו מול הקונספט, התפריט והתקנים.</p>
+        <p class="acta"><a class="btn" href="#home" data-go="close">דברו איתנו</a> <a class="btn ghost" href="#a-open">פותחים מסעדה: כל השלבים</a></p>
+      </section>
+    </div>
+  </article>
+</main>
+<main id="a-staff" class="view art-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">מידע ומאמרים · למסעדנים</small>
+      <h1>תכנון נכון חוסך עובדים</h1>
+      <p class="lede">בבית, תכנון לא מדויק הוא אי־נוחות. בעסק אוכל הוא עולה כסף כל יום: עוד ידיים, שירות איטי, ובסוף הפסדים. הנה למה התוכנית היא הכלי הכי חזק לחיסכון בכוח אדם.</p>
+      <p class="by">אבי עדי · <i>טיוטה לבדיקה</i></p>
+    </header>
+    <div class="one"><img src="img/w_meatN2.jpg" alt="Meat Couture: עמדת העבודה מאחורי הדלפק"></div>
+    <div class="ab-body pad">
+      <section><span class="sn">01</span><h2>בית מול עסק</h2>
+        <p>גם בבית יש תפעול: מטבח, כביסה, שירותים, וכל משפחה מגדירה איך היא משתמשת בהם. אבל בבית, אם משהו לא מתוכנן נכון, מסתדרים.</p>
+        <p>בעסק זה קריטי. כל תכנון שלא נובע מהתפעול האמיתי של המקום מייצר עומס על העובדים, מבלבל את כל המערכת, ויכול בסוף להביא לכישלון של העסק.</p>
+      </section>
+      <blockquote class="pq2">"חללים שלא מתוכננים נכון בין אזורי טיגון, צלייה ובישול לבין הוצאת המנות יכולים לגרום לבזבוז של כוח אדם, ובמצטבר להפסדים לעסק."<cite>אבי עדי, מתוך הפודקאסט</cite></blockquote>
+      <section><span class="sn">02</span><h2>איפה הולך הכסף</h2>
+        <p>כשהטיגון רחוק מההגשה, כשהעובדים חוצים זה את זה בדרך, כשאין מקום להניח מנה מוכנה, צריך עוד עובד כדי לגשר על הפער. עובד אחד מיותר במשמרת, כל יום, כל השנה, זה סכום שמכריע בין עסק רווחי לעסק שנאבק.</p>
+      </section>
+      <figure class="af paper"><img src="img/plan_color.png" alt="תוכנית העמדה צבעונית" loading="lazy"><figcaption>תוכנית העמדה: ירוק לעמדות העבודה, ורוד לאורחים. כל מסלול נבדק לפני שבונים.</figcaption></figure>
+      <section><span class="sn">03</span><h2>מתחילים מהתפריט</h2>
+        <p>לפני שאני משרטט קו, אני חייב לדעת מה התפריט ואיזה תהליך עובר כל מוצר בדרך להיות מנה. מהקבלה והאחסון, דרך ההכנה והבישול, ועד ההגשה והשטיפה. התוכנית נבנית סביב התנועה הזאת, כך שהיא תהיה רציפה ובלי הצטלבויות.</p>
+      </section>
+      <blockquote class="pq">עסק מזון הוא כמו מכונות במפעל: כל החלקים חייבים להיות מדויקים.</blockquote>
+      <section><span class="sn">04</span><h2>דוגמה: Japan Japan</h2>
+        <p>ברשת Japan Japan, כמו בכל מסעדה אסייתית, יש הרבה תפעול: סושי, מוקפצים, חיתוכים. המנות חייבות לצאת מוקפדות, והן עוברות כמה תחנות בדרך. כשהתחנות האלה לא מסודרות נכון, אפשר לבזבז המון כוח אדם ולייצר הפסדים למערכת. כשהן מסודרות נכון, אותו צוות מוציא יותר מנות, מהר יותר.</p>
+      </section>
+      <figure class="af paper"><img src="img/gf/pl3.jpg" alt="תוכנית חשמל של Japan Japan פתח תקווה" loading="lazy"><figcaption>Japan Japan פתח תקווה: כל עמדה מתוכננת לפי התחנות שהמנה עוברת.</figcaption></figure>
+      <section><span class="sn">05</span><h2>שיטת ההגשה היא החלטה תכנונית</h2>
+        <p>הגשה עצמית או הגשה לשולחן, הזמנה בדלפק או בקיוסק, בופה או מסעדת רחוב: כל אחת מהן משנה את התוכנית ואת מספר העובדים. מעצב טוב יודע להוביל את הלקוח להחלטה מה נכון יותר, מה רווחי יותר, ומה באמת חוסך בכוח אדם.</p>
+      </section>
+      <section><span class="sn">06</span><h2>התוצאה</h2>
+        <p>תכנון נכון חוסך כוח אדם, מייעל את התפעול ואת הניהול של העסק, ונותן גם נראות נכונה יותר. כשהדברים זורמים, המקום יכול להכיל יותר אורחים ולתת להם שירות טוב יותר. ככה עסק מצליח.</p>
+      </section>
+      <section class="nextst"><h2>רוצים לבדוק את התוכנית שלכם?</h2>
+        <p>גם במקום שכבר פועל אפשר לזהות איפה הולכות הידיים, ולתקן.</p>
+        <p class="acta"><a class="btn" href="#home" data-go="close">דברו איתנו</a> <a class="btn ghost" href="#a-fail">חצי מהמסעדות נסגרות</a></p>
+      </section>
+    </div>
+  </article>
+</main>
+<main id="a-thk" class="view art-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">מידע ומאמרים · מאחורי הקלעים</small>
+      <h1>Thinkers: מזקקה שמזקקת מהאוויר של ירושלים</h1>
+      <p class="lede">אחד הפרויקטים המעניינים שעשיתי: מזקקת ג'ין, וודקה וויסקי בלב שוק מחנה יהודה, עם בר טעימות ומרכז מבקרים.</p>
+      <p class="by">אבי עדי</p>
+    </header>
+    <div class="one"><img src="img/w_thinkers0.jpg" alt="Thinkers: אולם החביות ושולחנות הטעימות"></div>
+    <div class="ab-body pad">
+      <section><span class="sn">01</span><h2>עולם חדש</h2>
+        <p>עד הפרויקט הזה הכרתי את עולם הזיקוק רק מעניין אישי. בישראל אין הרבה מזקקות שמייצרות ג'ין, וודקה וויסקי, ולכן גם אין הרבה ניסיון מקומי בתכנון שלהן. נכנסתי לתחום מבפנים, ולמדתי עד כמה הוא מקצועי ומעניין.</p>
+      </section>
+      <figure class="af"><img src="img/w_thinkers1.jpg" alt="מתקן הזיקוק מנחושת מול קיר לבנים" loading="lazy"><figcaption>מתקן הזיקוק במרכז החלל.</figcaption></figure>
+      <section><span class="sn">02</span><h2>מפעל שלם ב-300 מטר</h2>
+        <p>המזקקה כולה, עם המפעל, הדודים ומתקני הזיקוק, יושבת בחלל של כ-300 מ"ר. זה קטן יחסית למה שקורה בו. התהליך מתוכנן כמעט לגמרי בלי מגע יד אדם: מהטעינה של התבלינים והחומרים, דרך הזיקוק, ועד הבקבוק, התווית והאריזה. שניים־שלושה אנשים מפעילים את כל התהליך.</p>
+      </section>
+      <blockquote class="pq">עסק מזון הוא כמו מכונות במפעל: כל החלקים חייבים להיות מדויקים.</blockquote>
+      <section><span class="sn">03</span><h2>כניסה קטנה, חלל שקוף</h2>
+        <p>נכנסים דרך כניסה קטנה יחסית בשוק, ופתאום נפתח חלל גדול שבו הכול גלוי: החביות, הצינורות, ומתקן הזיקוק במרכז. אנשים נכנסים ופוערים עיניים, כי זה הדבר האחרון שמצפים לראות במחנה יהודה.</p>
+        <p>המזקקה נמצאת באזור שקט יחסית, מחוץ לזרם הקונים, ומקבלת מבקרים בהזמנה מראש. בבר הטעימות מכינים קוקטיילים מהמשקאות שמזוקקים במקום.</p>
+      </section>
+      <div class="vs2"><figure><img src="img/w_thinkers2.jpg" alt="חדר הטעימות מאחורי חלון לאולם המיכלים" loading="lazy"><figcaption>חדר הטעימות, מול המיכלים</figcaption></figure><figure><img src="img/w_thinkers3.jpg" alt="בקבוק Thinkers וקוקטייל על הבר" loading="lazy"><figcaption>הבר</figcaption></figure></div>
+      <section><span class="sn">04</span><h2>מים מהאוויר</h2>
+        <p>רוב המזקקות הגדולות בעולם יושבות ליד אגמים ומקורות מים, והמים הם חלק מהאופי של המשקה. בירושלים אין אגם. יש אוויר הרים צלול.</p>
+        <p>היזם חבר לחברת סטארט־אפ ישראלית שמפתחת יחידות עיבוי שמפיקות מים מהלחות שבאוויר. יחידה כזו יושבת בתוך המזקקה ומפיקה כאלף ליטר מים ביום. כלומר, הג'ין, הוודקה והוויסקי של Thinkers מזוקקים ממים שנוצרו מהאוויר הירושלמי.</p>
+      </section>
+      <blockquote class="pq2">"זה באמת מייצר בירושלים נקודה תרבותית חדשה ומעניינת, גם ברמת המוצר וגם ברמת ההלימה העיצובית."<cite>אבי עדי, מתוך הפודקאסט</cite></blockquote>
+      <section class="nextst"><h2>רוצים לראות עוד?</h2>
+        <p>קטע מהפודקאסט על Thinkers מחכה בעמוד "כתבו עלינו".</p>
+        <p class="mute">עוד על המקום: <a href="https://www.timesofisrael.com/in-jerusalems-shuk-a-brainiac-distillery-rethinks-spirit-making/" target="_blank" rel="noopener">The Times of Israel</a> · <a href="https://www.israel21c.org/?p=122784" target="_blank" rel="noopener">ISRAEL21C: מים מהאוויר הירושלמי</a></p>
+        <p class="acta"><a class="btn" href="#home" data-go="press">לקטע מהפודקאסט</a> <a class="btn ghost" href="#home" data-go="close">דברו איתנו</a></p>
+      </section>
+    </div>
+  </article>
+</main>
+<main id="nagishut" class="view art-v a11y-v">
+  <article>
+    <header class="ah pad">
+      <small class="ak">אבי עדי עיצוב</small>
+      <h1>הצהרת נגישות</h1>
+      <p class="lede">אנחנו רוצים שכל אחד ואחת יוכלו להכיר את העבודה שלנו ולפנות אלינו בקלות, כולל אנשים עם מוגבלות.</p>
+    </header>
+    <div class="ab-body pad">
+      <section><h2>רמת הנגישות</h2>
+        <p>באתר בוצעו התאמות נגישות לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולפי התקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA. האתר נבדק בדפדפנים הנפוצים במחשב ובטלפון הנייד.</p>
+      </section>
+      <section><h2>מה עשינו באתר</h2>
+        <ul class="al">
+          <li>שפת האתר וכיוון הקריאה מוגדרים לעברית, מימין לשמאל.</li>
+          <li>אפשר לנווט בכל האתר באמצעות המקלדת: Tab כדי לעבור בין הקישורים והכפתורים, ו-Enter כדי לבחור.</li>
+          <li>קישור "דילוג לתוכן הראשי" מופיע בלחיצה הראשונה על Tab.</li>
+          <li>האלמנט שנבחר במקלדת מסומן במסגרת בולטת.</li>
+          <li>לכל התמונות יש טקסט חלופי שמתאר אותן.</li>
+          <li>כפתור ⏸ בסרגל העליון עוצר את כל התנועה באתר: אנימציות, גלריות נעות וסרטונים. האתר זוכר את הבחירה. אם הגדרתם במכשיר "הפחתת תנועה", האתר עוצר את התנועה מעצמו.</li>
+          <li>הסרטונים מושתקים כברירת מחדל, ואפשר לעצור כל סרטון בלחיצה.</li>
+          <li>לשדות בטופס יש תוויות ברורות.</li>
+          <li>אפשר להגדיל את הטקסט באמצעות הגדלת התצוגה בדפדפן (Ctrl ו-+) בלי לפגוע בתוכן.</li>
+          <li>יש ניגודיות גבוהה בין הטקסט לרקע.</li>
+        </ul>
+      </section>
+      <section><h2>מה עדיין לא נגיש במלואו</h2>
+        <p>חלק מהתוכן באתר הוא תוכניות ושרטוטים טכניים, שמוצגים כתמונה. לסרטונים ולרילסים אין עדיין כתוביות או תיאור קולי. אנחנו ממשיכים לשפר את האתר, ונשמח לתת את המידע הזה בדרך אחרת. פנו אלינו, ונשלח תיאור בכתב או נסביר בטלפון.</p>
+      </section>
+      <section><h2>נתקלתם בבעיה?</h2>
+        <p>אם משהו באתר לא נגיש לכם, או שיש לכם הצעה לשיפור, נשמח לשמוע ולטפל:</p>
+        <ul class="al">
+          <li>איש קשר לנגישות: אבי עדי</li>
+          <li>טלפון וּוואטסאפ: <a href="tel:+972545999273" dir="ltr">054-599-9273</a></li>
+          <li>מייל: <a href="mailto:aviadidesign@gmail.com">aviadidesign@gmail.com</a></li>
+        </ul>
+        <p>כדי שנוכל לעזור, ציינו באיזה עמוד הייתה הבעיה ומה ניסיתם לעשות.</p>
+      </section>
+      <section class="nextst"><p>ההצהרה עודכנה ב-27 בנובמבר 2026.</p></section>
+    </div>
+  </article>
+</main>
+<main id="fitland" class="view">
+  <section class="p-head pad">
+    <h1>מועדון כושר בהר חוצבים, ירושלים: אולם ארוך לאורך חלונות, תאורה גרפית בתקרה ואזורי אימון מוגדרים.</h1>
+    <div class="credits">
+      <div><b>פרויקט</b>פיטלנד</div>
+      <div><b>מיקום</b>הר חוצבים, ירושלים</div>
+      <div><b>תחומים</b>תכנון<br>עיצוב<br>הדמיות<br>תוכניות עבודה<br>מפרט טכני וכתב כמויות</div>
+      <div><b>סוג</b>מועדון כושר</div>
+    </div>
+  </section>
+  <div class="one"><img src="img/w_gym1.jpg" alt="אולם האימון של פיטלנד: שורות מכשירים לאורך החלונות ותאורה מרובעת בתקרה"></div>
+  <section class="note pad">
+    <b>האתגר</b>
+    <p>קומה במבנה משרדים, עם חלונות לאורך כל הקיר. חילקנו את החלל לאזורים: קבלה, משקולות חופשיות, מכשירים, קרדיו ואזור אימון פונקציונלי, כך שכל אזור עובד לבד והמעבר ביניהם פתוח.</p>
+  </section>
+  <div class="two"><div><img src="img/w_gym0.jpg" alt="קיר הניאון Where champions are made" loading="lazy"></div><div><img src="img/w_gym6.jpg" alt="מתקן המשקולות" loading="lazy"></div></div>
+
+  <section class="note pad"><b>סיור במודל</b><p>מהתוכנית אל החלל: המסדרון, הכניסה עם הלוגו, ואז האולם עצמו. כך ראו בעלי המועדון את המקום לפני שהתחילה הבנייה.</p></section>
+  <div class="one"><video src="vid/fitland.mp4" poster="vid/fitland.jpg" muted loop playsinline preload="none" aria-label="סיור במודל של פיטלנד" class="gf-v" style="width:100%;height:auto;display:block;background:#e5e5e5"></video></div>
+
+  <section class="note pad"><b>הדמיה / מציאות</b><p>ההדמיות מהמודל לצד המקום אחרי הביצוע.</p></section>
+  <div class="two"><div><img src="img/ft/r_hall.jpg" alt="הדמיה של אולם האימון" loading="lazy"></div><div><img src="img/w_gym1.jpg" alt="אולם האימון אחרי הביצוע" loading="lazy"></div></div>
+  <div class="two" style="margin-top:4px"><div><img src="img/ft/r_rec.jpg" alt="הדמיה של דלפק הקבלה" loading="lazy"></div><div><img src="img/w_gym2.jpg" alt="דלפק הקבלה אחרי הביצוע" loading="lazy"></div></div>
+
+  <section class="note pad"><b>התכנון</b><p>מבט על המודל: חלוקת האזורים, השירותים והמלתחות, והמעבר לאורך החלונות.</p></section>
+  <div class="one gf-pl"><img src="img/ft/r_top.jpg" alt="מבט על מודל המועדון" loading="lazy" style="background:#fff"></div>
+  <div class="two" style="margin-top:4px"><div><img src="img/ft/r_free.jpg" alt="הדמיה של אזור המשקולות והמכשירים" loading="lazy"></div><div><img src="img/ft/r_func.jpg" alt="הדמיה של אזור האימון הפונקציונלי" loading="lazy"></div></div>
+  <div class="two" style="margin-top:4px"><div><img src="img/w_gym3.jpg" alt="סטודיו לשיעורים עם רצפת עץ ומראות" loading="lazy"></div><div><img src="img/w_gym4.jpg" alt="כיורים כפולים על משטח שחור" loading="lazy"></div></div>
+
+  <section class="note pad">
+    <b>לאנשי המקצוע</b>
+    <ul class="specs">
+      <li><b>רצפה</b><span>אריחים כהים באולם, פרקט בסטודיו לשיעורים</span></li>
+      <li><b>תאורה</b><span>גופי לד גרפיים בתקרה, ניאון על קיר המשקולות</span></li>
+      <li><b>קבלה</b><span>דלפק מעוגל בחיפוי דמוי שיש שחור</span></li>
+      <li><b>מסמכים</b><span>תוכניות עבודה, תוכנית בטיחות, מפרט טכני וכתב כמויות</span></li>
+    </ul>
+  </section>
+  <a class="next pad" href="#pablo"><small>הפרויקט הבא</small><h2>פבלו</h2></a>
+</main>
+<main id="pablo" class="view">
+  <section class="p-head pad">
+    <h1>מסעדה מקסיקנית בשוק מחנה יהודה: קשתות אבן ירושלמיות, מסגרות צהובות ומחיצה ורודה בחיתוך לייזר.</h1>
+    <div class="credits">
+      <div><b>פרויקט</b>פבלו, מקסיקני בשוק</div>
+      <div><b>מיקום</b>שוק מחנה יהודה, ירושלים</div>
+      <div><b>תחומים</b>תכנון<br>עיצוב<br>הדמיות<br>תוכניות עבודה<br>גרפיקה למחיצה</div>
+      <div><b>סוג</b>מסעדה</div>
+    </div>
+  </section>
+  <div class="one"><img src="img/pb/p_fac.jpg" alt="חזית פבלו: שתי קשתות אבן עם מסגרות צהובות, שלט אדום ומחיצה ורודה"></div>
+  <section class="note pad">
+    <b>האתגר</b>
+    <p>מבנה אבן ישן בשוק, עם קשתות וקירות מתקופות קודמות. רצינו מקום מקסיקני צבעוני ושמח, בלי למחוק את הירושלמיות של המבנה: הטיח הישן נשאר חשוף, והצבע נכנס דרך המסגרות, הריהוט והגרפיקה.</p>
+  </section>
+  <div class="two"><div><img src="img/pb/p_bar.jpg" alt="האולם והבר" loading="lazy"></div><div><img src="img/pb/p_long.jpg" alt="מבט לאורך הבר לכיוון הקשתות" loading="lazy"></div></div>
+
+  <section class="note pad"><b>הדמיה / מציאות</b><p>ההדמיות מהמודל לצד המקום אחרי הביצוע. התוכנית, הבר, המסגרות הצהובות והמחיצה הוורודה נבנו כמו בהדמיה. ציור הקיר השתנה בדרך, כשאמן הגרפיטי צייר את הדמות שלו.</p></section>
+  <div class="two"><div><img src="img/pb/r_bar.jpg" alt="הדמיה של האולם והבר" loading="lazy"></div><div><img src="img/pb/p_hall.jpg" alt="האולם והבר אחרי הביצוע" loading="lazy"></div></div>
+  <div class="two" style="margin-top:4px"><div><img src="img/pb/r_fac.jpg" alt="הדמיה של החזית עם המחיצה הוורודה" loading="lazy" style="background:#fff"></div><div><img src="img/pb/p_doors.jpg" alt="ישיבה בחלון הפתוח מול המחיצה" loading="lazy"></div></div>
+
+  <section class="note pad"><b>המחיצה הוורודה</b><p>מחיצת פח בחיתוך לייזר שתוחמת את הישיבה ברחוב. הגרפיקה עוצבה בסטודיו: הלוגו של פבלו, ציפור, קקטוסים ודוגמאות מקסיקניות. ביום רואים דרכה את השוק, ובערב היא מטילה צל של הדוגמה.</p></section>
+  <div class="one gf-pl"><img src="img/pb/g_screen.jpg" alt="שרטוט הגרפיקה של המחיצה לחיתוך" loading="lazy" style="background:#fff"></div>
+  <div class="two" style="margin-top:4px"><div><img src="img/pb/p_screen.jpg" alt="המחיצה הוורודה עם הלוגו" loading="lazy"></div><div><img src="img/pb/p_street.jpg" alt="המחיצה מבפנים, מול הרחוב" loading="lazy"></div></div>
+
+  <section class="note pad"><b>ציור הקיר</b><p>קיר שלם הוקדש לציור גרפיטי בהשראת יום המתים המקסיקני. השארנו לו מקום כבר בתוכנית, מול הכניסה.</p></section>
+  <div class="two"><div><img src="img/pb/p_paint.jpg" alt="אמן הגרפיטי מצייר את הקיר בזמן העבודות" loading="lazy"></div><div><img src="img/pb/p_mural.jpg" alt="ציור הקיר המוגמר מעל הישיבה" loading="lazy"></div></div>
+
+  <section class="note pad"><b>תוכניות</b><p>סט מלא לביצוע עם הלוגו של פבלו: העמדה, ריהוט, חשמל, תאורה, תקרה, ריצוף ואינסטלציה.</p></section>
+  <div class="two gf-pl"><div><img src="img/pb/pl_b.jpg" alt="תוכנית ריצוף, גיליון 6" loading="lazy"></div><div><img src="img/pb/pl_a.jpg" alt="תוכנית תקרה ותאורה, גיליון 10" loading="lazy"></div></div>
+
+  <div class="two" style="margin-top:4px"><div><img src="img/pb/p_counter.jpg" alt="הדלפק הפתוח למטבח" loading="lazy"></div><div><img src="img/pb/p_wall.jpg" alt="קיר אבן עם טיח חשוף, אריחים מצוירים וחלון צהוב" loading="lazy"></div></div>
+
+  <section class="note pad">
+    <b>לאנשי המקצוע</b>
+    <ul class="specs">
+      <li><b>חזית</b><span>מסגרות פלדה צהובות בתוך קשתות האבן, מחיצת פח ורודה בחיתוך לייזר</span></li>
+      <li><b>קירות</b><span>טיח ישן חשוף, אריחים מצוירים בחגורה, ציור גרפיטי</span></li>
+      <li><b>בר</b><span>חזית בטון בגימור עץ, משטח בהיר, מחיצת מוטות צהובים לכיוון המטבח</span></li>
+      <li><b>ריהוט</b><span>שולחנות עץ, כיסאות מתכת צבעוניים, שרפרפי בר</span></li>
+      <li><b>תאורה</b><span>מנורות תלויות, נורות חשופות, גופי מסילה</span></li>
+      <li><b>תוכניות</b><span>העמדה, ריהוט, חשמל, תאורה, תקרה, ריצוף, אינסטלציה, פרטי מחיצה</span></li>
+    </ul>
+  </section>
+  <a class="next pad" href="#gafan"><small>הפרויקט הבא</small><h2>Japan Japan</h2></a>
+</main>
+<main id="gafan" class="view">
+  <section class="p-head pad">
+    <h1>מסעדה ובר בקניון העצמאות בפתח תקווה: בר מואר במרכז, תקרת גלים וחזית זכוכית.</h1>
+    <div class="credits">
+      <div><b>פרויקט</b>Japan Japan (גאפן)</div>
+      <div><b>מיקום</b>קניון העצמאות, פתח תקווה</div>
+      <div><b>תחומים</b>תכנון<br>עיצוב<br>הדמיות<br>תוכניות עבודה</div>
+      <div><b>סוג</b>מסעדה ובר</div>
+    </div>
+  </section>
+  <div class="one"><img src="img/gf/p4.jpg" alt="הבר של גאפן פתח תקווה: מדף בקבוקים מואר, צינורות זהב ותקרה שחורה"></div>
+  <section class="note pad">
+    <b>האתגר</b>
+    <p>חלל בצורת משולש, עם חזית זכוכית לכיוון הקניון. הבר הוצב לאורך הקיר הארוך, והישיבה פרושה ביניהם: שולחנות עגולים, ספסלים מרופדים וישיבת בר.</p>
+  </section>
+  <div class="two"><div><img src="img/gf/p1.jpg" alt="ישיבת הבר והשולחנות" loading="lazy"></div><div><img src="img/gf/p0.jpg" alt="מבט על האולם לכיוון הבר" loading="lazy"></div></div>
+
+  <section class="note pad"><b>הסקיצה / המקום</b><p>ההדמיה מהמודל לצד הבר כפי שנבנה: אותו מדף מואר, אותו שיש ואותה תקרה.</p></section>
+  <div class="two"><div><img src="img/gf/r2.jpg" alt="הדמיה של הבר מתוך המודל" loading="lazy" style="background:#fff"></div><div><img src="img/gf/p3.jpg" alt="הבר אחרי הביצוע" loading="lazy"></div></div>
+
+  <section class="note pad"><b>תקרת הגלים</b><p>התקרה תוכננה במודל תלת־ממדי, פוצלה לפרופילים ונחתכה לפי שרטוט. כך נבנה הגל שעובר מעל כל האולם.</p></section>
+  <div class="two">
+    <div><video src="vid/gf_ceil.mp4" poster="vid/gf_ceil.jpg" muted loop playsinline preload="none" aria-label="מודל תקרת הגלים" class="gf-v" style="width:100%;height:100%;object-fit:cover;background:#e5e5e5"></video></div>
+    <div><img src="img/gf/p8.jpg" alt="תקרת הגלים השחורה עם צינורות זהב" loading="lazy"></div>
+  </div>
+
+  <section class="note pad"><b>תוכניות</b><p>סט מלא לביצוע: העמדה, תאורה, חשמל, תקרה, נגרות ומסגרות, נירוסטה, ישיבה בחוץ וסגירת חורף, עם מפרט טכני וכתב כמויות.</p></section>
+  <div class="two gf-pl"><div><img src="img/gf/pl3.jpg" alt="תוכנית חשמל, גיליון 3" loading="lazy"></div><div><img src="img/gf/pl8.jpg" alt="תוכנית תאורה, גיליון 8" loading="lazy"></div></div>
+  <div class="one gf-pl" style="margin-top:4px"><img src="img/gf/seat.jpg" alt="מודל ספסל ישיבה בפינה עם מידות" loading="lazy"></div>
+
+  <div class="two" style="margin-top:4px"><div><img src="img/gf/p9.jpg" alt="ישיבה ליד חזית הזכוכית וקיר שיש עם מוטות פליז" loading="lazy"></div><div><img src="img/gf/p2.jpg" alt="ספסלים מרופדים מול חזית הזכוכית" loading="lazy"></div></div>
+  <div class="gf-d"><img src="img/gf/p6.jpg" alt="כיסא בר מעור מרופד" loading="lazy"><img src="img/gf/p10.jpg" alt="ספסל קטיפה מרופד" loading="lazy"><img src="img/gf/p12.jpg" alt="שיש לבן ומוטות פליז" loading="lazy"><img src="img/gf/p14.jpg" alt="פורניר עץ בהרכבה רדיאלית" loading="lazy"></div>
+
+  <section class="note pad">
+    <b>לאנשי המקצוע</b>
+    <ul class="specs">
+      <li><b>תקרה</b><span>תקרת גלים מפרופילים שחורים, נחתכה לפי מודל</span></li>
+      <li><b>בר</b><span>מדף בקבוקים בתאורה כחולה, חזית שיש, כיסאות בר מרופדים</span></li>
+      <li><b>קירות</b><span>שיש לבן עם מוטות פליז, חיפוי כהה</span></li>
+      <li><b>ריהוט</b><span>שולחנות עגולים בפורניר רדיאלי, ספסלי קטיפה מרופדים</span></li>
+      <li><b>תאורה</b><span>צינורות זהב תלויים, גופים שחורים, תאורת לד בבר</span></li>
+      <li><b>תוכניות</b><span>העמדה, חשמל, תאורה, תקרה, נגרות ומסגרות, נירוסטה, ישיבה בחוץ, סגירת חורף, מפרט טכני וכתב כמויות</span></li>
+    </ul>
+  </section>
+  <a class="next pad" href="#ethos"><small>הפרויקט הבא</small><h2>Ethos</h2></a>
+</main>
+<main id="ethos" class="view">
+  <section class="p-head pad">
+    <h1>בית קפה ומעדנייה בקומת הקרקע של בניין RAD בהר חוצבים: מטבח מלא, דלפק אחד ואולם שנפתח לרחוב.</h1>
+    <div class="credits">
+      <div><b>פרויקט</b>Ethos, Coffee &amp; More</div>
+      <div><b>מיקום</b>בניין RAD, הר חוצבים, ירושלים</div>
+      <div><b>תחומים</b>תכנון<br>עיצוב<br>הדמיות<br>תוכניות עבודה</div>
+      <div><b>פתיחה</b>2021</div>
+    </div>
+  </section>
+  <div class="one"><img src="img/hero0.jpg" alt="אולם Ethos: דלפק ההגשה, שולחנות עץ וציורי קיר של נגנים"></div>
+  <section class="note pad">
+    <b>האתגר</b>
+    <p>מטבח שעובד בעומס ארוחת צהריים של בניין משרדים, בלי שהאולם ירגיש כמו מסדרון שירות. רוחב המקום כ-8.6 מטר: מטבח מאחור, דלפק הגשה באמצע, ישיבה וספסל לאורך החלון מקדימה.</p>
+  </section>
+  <div class="two"><div><img src="img/p4.jpg" alt="ציור קיר של נגן סקסופון" loading="lazy"></div><div><img src="img/p6.jpg" alt="נורת פילמנט מול ציור הקיר" loading="lazy"></div></div>
+
+  <section class="story pad" id="story" aria-label="מהתוכנית למקום">
+    <div class="s-stage">
+      <div class="s-cap" id="caps">
+        <div class="on"><span class="n">01</span><h3>הקו הראשון</h3><p class="mute">קירות, מטבח, דלפק ומקומות ישיבה. כאן נקבע איך המקום יעבוד.</p></div>
+        <div><span class="n">02</span><h3>לכל מטר תפקיד</h3><p class="mute">ירוק לעמדות העבודה, ורוד לאורחים.</p></div>
+        <div><span class="n">03</span><h3>ההדמיה</h3><p class="mute">חומרים, אור ואווירה, לפני שבונים.</p></div>
+        <div><span class="n">04</span><h3>יום הפתיחה</h3><p class="mute">אותו דלפק, אותם חומרים, אותה תוכנית.</p></div>
+      </div>
+      <div class="s-frame" id="sframe">
+        <img class="s-plan s-color" src="img/plan_color.png" alt="">
+        <img class="s-plan s-lines" src="img/plan_lines.png" alt="תוכנית ההעמדה של Ethos">
+        <img class="s-r" src="img/st_render.jpg" alt="הדמיה של Ethos">
+        <img class="s-p" src="img/st_photo.jpg" alt="Ethos אחרי הפתיחה">
+        <span class="s-bar"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="note pad"><b>הדמיה / מציאות</b><p>גררו את הקו. הדלפק, החיפוי והתאורה נבנו כמו בהדמיה. ציור הקיר הוחלף בדרך בשני נגנים, והשלט קיבל את השם Ethos.</p></section>
+  <div class="vs" id="vs">
+    <img src="img/vs_photo.jpg" alt="צילום אחרי הפתיחה">
+    <img class="top-img" src="img/vs_render.jpg" alt="הדמיה">
+    <span class="lb pill" style="right:14px">הדמיה</span><span class="lb pill" style="left:14px">מציאות</span>
+    <span class="knob"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="הזזת קו ההשוואה" id="vsr">
+  </div>
+  <div class="two" style="margin-top:4px"><div><img src="img/p7.jpg" alt="שלט Ethos" loading="lazy"></div><div><img src="img/p13.jpg" alt="שיש ירוק ועץ" loading="lazy"></div></div>
+  <div class="one" style="margin-top:4px"><img src="img/p11.jpg" alt="האולם והחלון לרחוב" loading="lazy"></div>
+
+  <section class="note pad">
+    <b>לאנשי המקצוע</b>
+    <ul class="specs">
+      <li><b>רצפה</b><span>טראצו אפור בגרעין עדין</span></li>
+      <li><b>קירות</b><span>אריחים לבנים עם שיבוץ שחור, חיפוי אלון בהרינגבון במסגרות שחורות</span></li>
+      <li><b>דלפק</b><span>חזית אלון באלכסון, משטח שיש ירוק</span></li>
+      <li><b>ריהוט</b><span>כיסאות קש וינאי עם מושב קטיפה ירוק, שולחנות עץ עגולים</span></li>
+      <li><b>תאורה</b><span>מסילות שחורות, נברשות פילמנט, מנורות קיר</span></li>
+      <li><b>תוכניות</b><span>העמדה, ריצוף, תאורה, תקרה, חשמל, אינסטלציה, גז, מיזוג, מנדף, נגרות, נירוסטה</span></li>
+    </ul>
+  </section>
+  <a class="next pad" href="#home" data-go="work"><small>הפרויקט הבא</small><h2>Thinkers</h2></a>
+</main>
+
+<button class="home-fab" id="fab" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 100 100" aria-hidden="true" id="ringtxt"></svg><i id="fabi">↑</i></button>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isStill(){return document.documentElement.classList.contains('still')}
+{let st=reduce;try{const v=localStorage.getItem('still');if(v!==null)st=v==='1'}catch(e){}document.documentElement.classList.toggle('still',st);
+ const mb=document.getElementById('motion');const sync=()=>{const on=isStill();mb.setAttribute('aria-pressed',on);mb.textContent=on?'▶':'⏸';mb.title=on?'הפעלת תנועה':'עצירת תנועה';mb.setAttribute('aria-label',on?'הפעלת תנועה ואנימציות':'עצירת תנועה ואנימציות')};sync();
+ mb.addEventListener('click',()=>{const on=!isStill();document.documentElement.classList.toggle('still',on);try{localStorage.setItem('still',on?'1':'0')}catch(e){}sync();document.querySelectorAll('video').forEach(v=>{if(on)v.pause();else if(v.id==='sr')v.play().catch(()=>{})})});
+ document.getElementById('skip').addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#home'){location.hash='home'}const t=document.getElementById('work');t.setAttribute('tabindex','-1');t.scrollIntoView();t.focus({preventScroll:true})});}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+/* signature: Avi's own stroke, smoothed and drawn with a fine calligraphic nib, written again every few seconds */
+{const cv=document.getElementById('sigc'),src=document.getElementById('sigdata');if(cv&&src){
+ const VX=44,VY=132,VW=150,VH=76,NIB=3.4,ANG=-40*Math.PI/180;
+ const raw=[...src.querySelectorAll('path')].map(p=>p.getAttribute('d').match(/-?[\d.]+/g).map(Number)).map(a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o});
+ const resample=(pts,step)=>{const o=[pts[0].slice()];let acc=0;for(let i=1;i<pts.length;i++){let [ax,ay]=pts[i-1];const [bx,by]=pts[i];let d=Math.hypot(bx-ax,by-ay);while(d>0&&acc+d>=step){const t=(step-acc)/d;ax+=(bx-ax)*t;ay+=(by-ay)*t;o.push([ax,ay]);d=Math.hypot(bx-ax,by-ay);acc=0}acc+=d}o.push(pts[pts.length-1].slice());return o};
+ const smooth=(pts,k)=>pts.map((_,i)=>{let x=0,y=0,n=0;for(let j=-k;j<=k;j++){const q=pts[Math.min(pts.length-1,Math.max(0,i+j))];x+=q[0];y+=q[1];n++}return[x/n,y/n]});
+ const chaikin=(pts,n)=>{for(let r=0;r<n;r++){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(pts[pts.length-1]);pts=o}return pts};
+ const split=p=>{const r=resample(p,1),cut=[0];for(let i=2;i<r.length-2;i++){const a=r[i-2],b=r[i],c=r[i+2],v1=[b[0]-a[0],b[1]-a[1]],v2=[c[0]-b[0],c[1]-b[1]],n1=Math.hypot(...v1),n2=Math.hypot(...v2);if(n1&&n2&&(v1[0]*v2[0]+v1[1]*v2[1])/(n1*n2)<-.6&&i-cut[cut.length-1]>4)cut.push(i)}cut.push(r.length);const o=[];for(let j=0;j<cut.length-1;j++)o.push(r.slice(cut[j],cut[j+1]+1));return o};
+ const strokes=[];raw.forEach((p,ri)=>{if(ri===raw.length-1||p.length<6){let x=0,y=0;p.forEach(q=>{x+=q[0];y+=q[1]});strokes.push({dot:[x/p.length,y/p.length],len:12});return}
+  split(p).forEach(seg=>{if(seg.length<3)return;const q=resample(chaikin(smooth(seg,4),2),.3),n=q.length,L=[],R=[];
+   for(let i=0;i<n;i++){const a=q[Math.max(0,i-2)],b=q[Math.min(n-1,i+2)],th=Math.atan2(b[1]-a[1],b[0]-a[0]);let w=NIB*(.22+.78*Math.abs(Math.sin(th-ANG)));w*=.35+.65*Math.min(i/18,(n-1-i)/30,1);const nx=-Math.sin(th)*w/2,ny=Math.cos(th)*w/2;L.push([q[i][0]+nx,q[i][1]+ny]);R.push([q[i][0]-nx,q[i][1]-ny])}
+   strokes.push({L,R,len:n})})});
+ const total=strokes.reduce((a,s)=>a+s.len,0);
+ const ctx=cv.getContext('2d');let W=0,H=0,sc=1;
+ function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;sc=W/VW;ctx.setTransform(d*sc,0,0,d*sc,-VX*d*sc,-VY*d*sc)}
+ function paint(n,alpha){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();ctx.globalAlpha=alpha;ctx.fillStyle='#120f0c';let left=n;
+  for(const st of strokes){if(left<=0)break;ctx.beginPath();
+   if(st.dot){ctx.arc(st.dot[0],st.dot[1],1.35*Math.min(1,left/st.len),0,7);ctx.fill();left-=st.len;continue}
+   const m=Math.min(st.len,Math.ceil(left));if(m>1){ctx.moveTo(st.L[0][0],st.L[0][1]);for(let i=1;i<m;i++)ctx.lineTo(st.L[i][0],st.L[i][1]);for(let i=m-1;i>=0;i--)ctx.lineTo(st.R[i][0],st.R[i][1]);ctx.closePath();ctx.fill()}
+   left-=st.len}}
+ const WRITE=3200,HOLD=3200,FADE=900,REST=500,CYCLE=WRITE+HOLD+FADE+REST,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let t0=null;function frame(t){if(isStill()){paint(total,1);t0=null;setTimeout(()=>requestAnimationFrame(frame),400);return}if(t0===null)t0=t;const k=(t-t0)%CYCLE;
+  if(k<WRITE)paint(total*ease(k/WRITE),1);else if(k<WRITE+HOLD)paint(total,1);else if(k<WRITE+HOLD+FADE)paint(total,1-(k-WRITE-HOLD)/FADE);else paint(0,1);
+  requestAnimationFrame(frame)}
+ new ResizeObserver(()=>{size();if(still)paint(total,1)}).observe(cv);size();
+ if(still)paint(total,1);else setTimeout(()=>requestAnimationFrame(frame),500);
+}}
+const W=(k,n)=>Array.from({length:n},(_,j)=>`img/w_${k}${j}.jpg`);
+
+const P=[
+ {n:'Thinkers',k:'מזקקה ובר טעימות · שוק מחנה יהודה, ירושלים',f:'bar',t:['עיצוב פנים'],img:['img/w_thkp0.jpg','img/w_thkp1.jpg','img/w_thkp2.jpg','img/w_thkp3.jpg','img/w_thkp4.jpg','img/w_thkp5.jpg','img/w_thkp6.jpg','img/w_thkp7.jpg'],wide:1},
+ {n:'SPÄTI',k:'סמאש בורגר · נס ציונה · בקרוב',f:'rest',t:['בקרוב','קונספט','עיצוב'],img:['img/w_spati0.jpg'],wide:1},
+ {n:'Japan Japan',k:'מסעדה ובר · קניון העצמאות, פתח תקווה',f:'rest',t:['תכנון','עיצוב','תוכניות עבודה'],img:['img/gf/p4.jpg','img/gf/p0.jpg','img/gf/p8.jpg','img/gf/p9.jpg'],href:'#gafan',wide:1},
+ {n:'Japan Japan · נתניה',k:'מסעדה ובר · נתניה',f:'rest',t:['תכנון','עיצוב','תוכניות עבודה'],img:['img/w_gnetp0.jpg','img/w_gnetp1.jpg','img/w_gnetp2.jpg','img/w_gnetp3.jpg','img/w_gnetp4.jpg','img/w_gnetp5.jpg'],wide:1},
+ {n:'Japan Japan · מרינה אשקלון',k:'מסעדה ובר · מרינה, אשקלון',f:'rest',t:['תכנון','עיצוב','תוכניות עבודה'],img:['img/w_gashp0.jpg','img/w_gashp1.jpg','img/w_gashp2.jpg','img/w_gashp3.jpg','img/w_gashp4.jpg','img/w_gashp5.jpg']},
+ {n:'Japan Japan · אופקים',k:'מסעדה ובר · אופקים',f:'rest',t:['תכנון','עיצוב','תוכניות עבודה'],img:['img/w_gofkp0.jpg','img/w_gofkp1.jpg','img/w_gofkp2.jpg','img/w_gofkp3.jpg','img/w_gofkp4.jpg','img/w_gofkp5.jpg']},
+ {n:'Japan Japan · באר שבע',k:'מסעדה · באר שבע',f:'rest',t:['תכנון','עיצוב','תוכניות עבודה'],img:['img/w_gbsp0.jpg','img/w_gbsp1.jpg','img/w_gbsp2.jpg','img/w_gbsp3.jpg','img/w_gbsp4.jpg']},
+ {"n": "Japan Japan · ירושלים", "k": "מסעדה אסייתית · ירושלים", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_jjjlm0.jpg", "img/n_jjjlm1.jpg", "img/n_jjjlm2.jpg", "img/n_jjjlm3.jpg", "img/n_jjjlm4.jpg"], "wide": 1},
+ {"n": "Japan Japan · אריאל", "k": "מסעדה אסייתית · אריאל", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_jjariel0.jpg", "img/n_jjariel1.jpg", "img/n_jjariel2.jpg", "img/n_jjariel3.jpg"]},
+ {"n": "Japan Japan · גוש עציון", "k": "מסעדה אסייתית · צומת גוש עציון", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_gafangush0.jpg", "img/n_gafangush1.jpg", "img/n_gafangush2.jpg", "img/n_gafangush3.jpg"]},
+ {n:'Meat Couture',k:'גריל בוטיק',f:'rest',t:['תכנון','עיצוב'],img:['img/w_meatN0.jpg','img/w_meatN1.jpg','img/w_meatN2.jpg','img/w_meatN3.jpg']},
+ {n:'Ethos',k:'בית קפה ומעדנייה · הר חוצבים',f:'cafe',t:['תכנון','עיצוב','הדמיות'],img:['img/w_ethN0.jpg','img/w_ethN1.jpg','img/hero1.jpg','img/w_ethN2.jpg'],href:'#ethos',wide:1},
+ {n:'עראיס מחנה יהודה · פתח תקווה',k:'מסעדה · פתח תקווה',f:'rest',t:['תכנון','עיצוב'],img:['img/w_arpt2.jpg','img/w_arpt1.jpg','img/w_arpt3.jpg','img/w_arpt0.jpg'],wide:1},
+ {n:'עראיס מחנה יהודה · ירושלים',k:'מסעדה · ירושלים',f:'rest',t:['תכנון','עיצוב'],img:['img/w_araisF.jpg','img/w_arais0.jpg','img/w_arais1.jpg','img/w_arais3.jpg']},
+ {n:'פבלו',k:'מסעדה מקסיקנית · שוק מחנה יהודה, ירושלים',f:'rest',t:['תכנון','עיצוב','הדמיות'],img:['img/w_pabloN0.jpg','img/pb/r_bar.jpg','img/pb/p_long.jpg','img/w_pabloN2.jpg','img/pb/p_screen.jpg','img/pb/p_doors.jpg','img/pb/p_paint.jpg','img/w_pabloPL.jpg'],href:'#pablo',wide:1},
+ {n:'בירמה',k:'בית קלייה ובית קפה · עמק רפאים, ירושלים',f:'cafe',t:['תכנון','עיצוב'],img:['img/w_birmap0.jpg','img/w_birmap1.jpg','img/w_birmap2.jpg','img/w_birmap3.jpg','img/w_birmap4.jpg','img/w_birmap5.jpg','img/w_birmap6.jpg'],wide:1},
+ {n:'סמוק בורגר',k:'המבורגרייה · שוק מחנה יהודה, ירושלים',f:'rest',t:['תכנון','עיצוב'],img:['img/w_smokep0.jpg','img/w_smokep1.jpg','img/w_smokep2.jpg','img/w_smokep3.jpg','img/w_smokep4.jpg','img/w_smokep5.jpg']},
+ {n:'Patata',k:'דוכן תפוחי אדמה · שוק מחנה יהודה, ירושלים',f:'rest',t:['תכנון','עיצוב'],img:['img/w_patatap0.jpg','img/w_patatap1.jpg','img/w_patatap2.jpg','img/w_patatap3.jpg']},
+ {n:'דקנוי',k:'מסעדה אסייתית-תאילנדית · קניון הראל, מבשרת ציון',f:'rest',t:['תכנון','עיצוב'],img:['img/w_dekp1.jpg','img/w_dekp0.jpg','img/w_dekp2.jpg','img/w_dekp3.jpg','img/w_dekp4.jpg'],wide:1},
+ {n:'קסבה',k:'מסעדת שוק · מע״ר מודיעין',f:'rest',t:['תכנון','עיצוב'],img:['img/w_kasban0.jpg','img/w_kasban1.jpg','img/w_kasban2.jpg','img/w_kasban3.jpg','img/w_kasban4.jpg'],wide:1},
+ {n:'ויטמין',k:'בית קפה ועמדת אוכל · קמפוס הר הצופים, ירושלים',f:'cafe',t:['תכנון','עיצוב'],img:['img/w_vitn0.jpg','img/w_vitn1.jpg','img/w_vitn2.jpg','img/w_vitn3.jpg','img/w_vitn4.jpg']},
+ {n:'BaklaWish',k:'דוכן באקלאווה ומתוקים · שוק מחנה יהודה, ירושלים',f:'deli',t:['תכנון','עיצוב','מיתוג'],img:['img/w_bakln0.jpg','img/w_bakln1.jpg','img/w_bakln2.jpg','img/w_bakln3.jpg','img/w_bakln4.jpg']},
+ {n:'וופל בר',k:'בית קפה · רמת אשכול, ירושלים',f:'cafe',t:['תכנון','עיצוב'],img:['img/w_waffle2.jpg','img/w_waffle1.jpg','img/w_waffle0.jpg','img/w_waffle3.jpg']},
+ {n:'סבאח',k:'פלאפל וסביח · אגריפס, ירושלים',f:'rest',t:['תכנון','עיצוב'],img:W('sabah',4),wide:1},
+ {n:'מעדני צדקיהו 1',k:'מעדנייה, בר יין ומרכולים · ירושלים',f:'deli',t:['תכנון','עיצוב'],img:['img/w_tz20.jpg','img/w_tz22.jpg','img/w_tz21.jpg','img/w_tz23.jpg'],wide:1},
+ {n:'אריכא',k:'מסעדת סביח · תל אביב',f:'rest',t:['תכנון','עיצוב'],img:W('arika',4)},
+ {n:'חזן דגים',k:'חנות דגים ומעדנייה · מבשרת ציון',f:'deli',t:['תכנון','עיצוב'],img:['img/w_hazanp0.jpg','img/w_hazanp1.jpg','img/w_hazanp2.jpg','img/w_hazanp3.jpg','img/w_hazanp4.jpg']},
+ {n:'יין בשוק',k:'חנות יין ומשקאות · מבשרת ציון',f:'retail',t:['תכנון','עיצוב'],img:['img/w_winep0.jpg','img/w_winep1.jpg','img/w_winep2.jpg','img/w_winep3.jpg','img/w_winep4.jpg'],wide:1},
+ {n:'עידן הקצבים',k:'אטליז ומעדנייה · מעלה אדומים',f:'deli',t:['תכנון','עיצוב'],img:['img/w_idanbn0.jpg','img/w_idanbn1.jpg','img/w_idanbn2.jpg','img/w_idanbn3.jpg','img/w_idanbn4.jpg','img/w_idanbn5.jpg'],wide:1},
+ {n:'איבגי',k:'מעדנייה ושוק · מודיעין',f:'deli',t:['תכנון','עיצוב'],img:['img/w_ivgin0.jpg','img/w_ivgin1.jpg','img/w_ivgin2.jpg','img/w_ivgin3.jpg','img/w_ivgin4.jpg'],wide:1},
+ {n:'מעדני צדקיהו 2',k:'מעדנייה · בית הכרם, ירושלים',f:'deli',t:['תכנון','עיצוב'],img:['img/w_tzbkn0.jpg','img/w_tzbkn1.jpg','img/w_tzbkn2.jpg','img/w_tzbkn3.jpg','img/w_tzbkn4.jpg']},
+ {n:'בוטיק סנטרל',k:'מעדנייה · ירושלים',f:'deli',t:['תכנון','עיצוב'],img:W('bout',4)},
+ {n:'Morfit',k:'חדר כושר · ירושלים',f:'retail',t:['תכנון','עיצוב'],img:['img/w_morN0.jpg','img/w_morN1.jpg','img/w_morN2.jpg','img/w_morN3.jpg'],wide:1},
+ {n:'Original\'s',k:'חנות נעליים · קניון מלחה, ירושלים',f:'retail',t:['תכנון','עיצוב'],img:['img/w_origp0.jpg','img/w_origp1.jpg','img/w_origp2.jpg','img/w_origp3.jpg','img/w_origp4.jpg'],wide:1},
+ {n:'Liron Nechemia',k:'מכון קוסמטיקה · ירושלים',f:'retail',t:['תכנון','עיצוב'],img:['img/w_lironp0.jpg','img/w_lironp1.jpg','img/w_lironp2.jpg','img/w_lironp3.jpg','img/w_lironp4.jpg','img/w_lironp5.jpg']},
+ {n:'מספרה · קריית ענבים',k:'מספרה · קריית ענבים',f:'retail',t:['תכנון','עיצוב'],img:['img/w_barbp0.jpg','img/w_barbp1.jpg','img/w_barbp2.jpg','img/w_barbp3.jpg','img/w_barbp4.jpg']},
+ {n:'Larimar clinic',k:'קליניקת אסתטיקה · ראשון לציון',f:'retail',t:['תכנון','עיצוב'],img:['img/w_beautyN0.jpg','img/w_beautyN1.jpg','img/w_beautyN2.jpg','img/w_beauty2.jpg']},
+ {n:'פלאפל',k:'דוכן ומסעדה · ירושלים',f:'rest',t:['תכנון','עיצוב'],img:W('falafel',4)},
+ {n:'מאפיית נחמה',k:'מאפייה · קסטל',f:'bakery',t:['תכנון','עיצוב'],img:['img/w_nehama4.jpg','img/w_nehama0.jpg','img/w_nehama1.jpg','img/w_nehama2.jpg','img/w_nehama3.jpg'],wide:1},
+ {n:'רוזה',k:'מסעדה · צומת גוש עציון',f:'rest',t:['תכנון','עיצוב'],img:['img/w_roza0.jpg','img/n_roza_bar.jpg','img/w_roza1.jpg']},
+ {n:'דובדבן',k:'מאפייה ובית קפה · ירושלים',f:'bakery',t:['תכנון','עיצוב','הדמיות'],img:['img/w_duvpp0.jpg','img/w_duvpp1.jpg','img/w_duvpp2.jpg','img/w_duvpp3.jpg','img/w_duvpp4.jpg','img/w_duvpp5.jpg','img/w_duvpp6.jpg'],wide:1},
+ {n:'פיטלנד',k:'חדר כושר · הר חוצבים, ירושלים',f:'retail',t:['תכנון','עיצוב','הדמיות'],img:['img/w_gym1.jpg','img/ft/r_hall.jpg','img/w_gym0.jpg','img/w_gym2.jpg','img/ft/r_top.jpg','img/w_gym6.jpg','img/w_gym3.jpg'],href:'#fitland',wide:1},
+ {"n": "Berlina", "k": "נקניקייה גרמנית · שוק מחנה יהודה, ירושלים", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_berlina0.jpg", "img/n_berlina1.jpg", "img/n_berlina2.jpg"]},
+ {"n": "הבר בשוק", "k": "בר · שוק מחנה יהודה, ירושלים", "f": "bar", "t": ["תכנון", "עיצוב"], "img": ["img/n_bar0.jpg", "img/n_bar1.jpg", "img/n_bar2.jpg", "img/n_bar3.jpg"]},
+ {"n": "אורבן", "k": "בית קפה וסינבון · שוק מחנה יהודה, ירושלים", "f": "cafe", "t": ["תכנון", "עיצוב"], "img": ["img/n_urban0.jpg", "img/n_urban1.jpg", "img/n_urban2.jpg", "img/n_urban3.jpg"]},
+ {"n": "The Wine Temple", "k": "בר יין ומרתף · המושבה הגרמנית, ירושלים", "f": "bar", "t": ["תכנון", "עיצוב", "פיקוח"], "img": ["img/n_wtemple110.jpg", "img/n_wtemple111.jpg", "img/n_wtemple112.jpg", "img/n_wtemple113.jpg"], "wide": 1},
+ {"n": "Wine Story", "k": "חנות יין ובר · נווה צדק, תל אביב", "f": "bar", "t": ["תכנון", "עיצוב"], "img": ["img/n_winestory0.jpg", "img/n_winestory1.jpg", "img/n_winestory2.jpg", "img/n_winestory3.jpg"], "wide": 1},
+ {"n": "השמן", "k": "מזון מהיר · רמלה ומלחה", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_hashamen0.jpg", "img/n_hashamen1.jpg", "img/n_hashamen2.jpg", "img/n_hashamen3.jpg", "img/n_hashamen4.jpg"]},
+ {"n": "רוזה · מודיעין", "k": "ביסטרו בר · מודיעין", "f": "rest", "t": ["תכנון", "עיצוב"], "img": ["img/n_rozamod0.jpg", "img/n_rozamod1.jpg", "img/n_rozamod2.jpg", "img/n_rozamod3.jpg"], "wide": 1},
+ {"n": "Forum Cafe", "k": "קפיטריה · האוניברסיטה העברית, ירושלים", "f": "cafe", "t": ["תכנון", "עיצוב"], "img": ["img/n_forum0.jpg", "img/n_forum1.jpg", "img/n_forum2.jpg", "img/n_forum3.jpg"]},
+ {"n": "10 Shluk", "k": "דוכן מיצים · מלחה, ירושלים", "f": "cafe", "t": ["תכנון", "עיצוב"], "img": ["img/n_juice0.jpg", "img/n_juice1.jpg", "img/n_juice2.jpg", "img/n_juice3.jpg"]},
+ {"n": "מעדני צדקיהו 3", "k": "מעדנייה וגבינות", "f": "deli", "t": ["תכנון", "עיצוב"], "img": ["img/n_maadan0.jpg", "img/n_maadan1.jpg", "img/n_maadan2.jpg", "img/n_maadan3.jpg"], "wide": 1},
+ {"n": "Mahnyuda", "k": "ממתקים ופיצוחים", "f": "deli", "t": ["תכנון", "עיצוב"], "img": ["img/n_mahnyuda0.jpg", "img/n_mahnyuda1.jpg", "img/n_mahnyuda2.jpg", "img/n_mahnyuda3.jpg"]},
+ {"n": "מורנו", "k": "פיצוחים, תבלינים ויין · מבשרת ציון", "f": "deli", "t": ["תכנון", "עיצוב"], "img": ["img/n_morenu0.jpg", "img/n_morenu1.jpg", "img/n_morenu2.jpg", "img/n_morenu3.jpg"]},
+ {"n": "פיטלנד · נתיבות", "k": "חדר כושר · נתיבות", "f": "retail", "t": ["תכנון", "עיצוב"], "img": ["img/n_gym120.jpg", "img/n_gym121.jpg", "img/n_gym122.jpg", "img/n_gym123.jpg"]},
+ {"n": "דירה במבשרת ציון", "k": "דירת מגורים · מבשרת ציון", "f": "home", "t": ["תכנון", "עיצוב פנים"], "img": ["img/n_house10.jpg", "img/n_house11.jpg", "img/n_house12.jpg", "img/n_house13.jpg"], "wide": 1},
+ {"n": "בית פרטי", "k": "בית מגורים", "f": "home", "t": ["תכנון", "עיצוב פנים"], "img": ["img/n_house20.jpg", "img/n_house21.jpg", "img/n_house22.jpg", "img/n_house23.jpg", "img/n_house24.jpg", "img/n_house25.jpg"]},
+ {"n": "בית משפחה", "k": "בית מגורים", "f": "home", "t": ["תכנון", "עיצוב פנים"], "img": ["img/n_ayelet0.jpg", "img/n_ayelet1.jpg", "img/n_ayelet2.jpg", "img/n_ayelet3.jpg"]},
+ {"n": "בית דו־קומתי", "k": "בית מגורים", "f": "home", "t": ["תכנון", "עיצוב פנים"], "img": ["img/n_shmuel0.jpg", "img/n_shmuel1.jpg", "img/n_shmuel2.jpg", "img/n_shmuel3.jpg"], "wide": 1},
+];
+const F=[['all','הכול'],['rest','מסעדות'],['cafe','בתי קפה'],['bakery','מאפיות'],['bar','ברים'],['deli','מעדניות ואטליזים'],['retail','חנויות ומסחר'],['home','בתים ודירות']];
+$('#filters').innerHTML=F.map(([k,v],i)=>`<button type="button" class="tag" data-f="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
+const grid=$('#grid');
+function draw(f){
+  grid.innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>f==='all'?p.f!=='home':p.f===f).map(({p,i})=>`<a class="card${p.wide&&f==='all'?' wide':''}" href="${p.href||'#home'}" data-i="${i}" tabindex="0">
+   <div class="ph">${p.img.map((s,j)=>`<img src="${s}" alt="${j?'':esc(p.n)}" loading="lazy" class="${j?'':'on'}">`).join('')}</div>
+   <div class="meta"><div><b>${esc(p.n)}</b><small>${esc(p.k)}</small></div><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.href?'<span class="go">כניסה ←</span>':''}</div></div></a>`).join('');
+}
+draw('all');
+$('#filters').addEventListener('click',e=>{e.preventDefault();const b=e.target.closest('.tag');if(!b)return;$$('#filters .tag').forEach(t=>t.setAttribute('aria-pressed',t===b));draw(b.dataset.f)});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c&&!P[c.dataset.i].href)e.preventDefault()});
+/* hover runs the project's photos */
+let hv=null;
+grid.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(!c||c.dataset.run)return;c.dataset.run=1;if(reduce||isStill())return;const ims=[...c.querySelectorAll('img')];let k=0;hv=setInterval(()=>{ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on')},650);c.addEventListener('mouseleave',()=>{clearInterval(hv);delete c.dataset.run;ims.forEach((m,j)=>m.classList.toggle('on',j===0))},{once:true})});
+
+/* film strip */
+const all=P.filter(p=>p.f!=='home').flatMap(p=>p.img.slice(0,2));
+$('#strip').innerHTML=[...all,...all].map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');
+
+/* playbook */
+const S=[['תכנון','תוכנית העמדה: מטבח, דלפק, ישיבה וזרימת עבודה. כאן נקבע אם המקום ירוויח.',[['img/plan_color.png',1],['img/pr02.jpg',1],['img/pr15.jpg',1]]],
+['עיצוב','קונספט, חומרים, ריהוט ותאורה שמחזיקים מעמד בעומס.',[['img/w_thinkers1.jpg'],['img/pr03.jpg',1],['img/w_meat2.jpg'],['img/pr17.jpg',1]]],
+['הדמיות','רואים את המקום לפני שמוציאים שקל על בנייה.',[['img/st_render.jpg'],['img/pr07.jpg'],['img/pr10.jpg',1],['img/pr09.jpg',1],['img/pr04.jpg']]],
+['תוכניות עבודה','סט מלא לקבלן ולבעלי המקצוע: חשמל, אינסטלציה, גז, מיזוג, נגרות. עד רמת הפרט.',[['img/st4.jpg',1],['img/pr12.jpg',1],['img/pr06.jpg',1],['img/pr11.jpg',1],['img/pr08.jpg',1]]],
+['רישוי עסק','תוכניות להגשה עם היועצים ומול הרשויות, כולל כל התיקונים שהן מבקשות.',[['img/st5.jpg',1]]],
+['פיקוח','באתר, עם עט אדום ביד, עד שהכול נבנה כמו בתוכנית.',[['img/st6.jpg',1]]],
+['פתיחה','הקפה הראשון יוצא מהמכונה.',[['img/w_thinkers0.jpg'],['img/w_japan0.jpg'],['img/w_meat1.jpg'],['img/hero0.jpg']]]];
+$('#ico').innerHTML=S.map(()=>'<i></i>').join('');
+$('#steps').innerHTML=S.map(([h,t,ims],i)=>`<article class="step" data-s="${i}"><div class="img${ims.length>1?' deck':''}">${ims.map(([src,pp],j)=>`<img src="${src}" alt="" loading="lazy" class="${pp?'pp':''}${j?'':' on'}">`).join('')}${ims.length>1?`<span class="deck-n">1/${ims.length}</span>`:''}</div><div class="step-t"><div><div class="rise"><span class="count" data-n="${i+1}" style="font:900 clamp(40px,5vw,80px)/.8 Heebo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums">00</span></div><h3 class="rise"><span>${h}</span></h3></div><p>${t}</p></div></article>`).join('');
+/* each step flips through its sheets while it is on screen */
+setInterval(()=>{if(isStill())return;document.querySelectorAll('.step.live .deck').forEach(d=>{const ims=[...d.querySelectorAll('img')],k=ims.findIndex(x=>x.classList.contains('on')),n=(k+1)%ims.length;ims[k].classList.remove('on');ims[n].classList.add('on');d.querySelector('.deck-n').textContent=`${n+1}/${ims.length}`})},2600);
+
+/* doors: reorder for who is visiting */
+const DOORS={
+ owner:{order:['work','articles','reels','playbook','faq'],blocks:['faq'],cta:'פותחים מקום?',c:['פותחים','מקום?'],st:[['אנחנו לא מתחילים מקיר יפה.'],['<span class="mute">אנחנו מתחילים</span> מהתוכנית.'],['איפה עומד המטבח, איך זז התור, כמה מקומות ישיבה נכנסים.'],['<span class="mute">ורק אז</span> כל השאר.']]},
+ pro:{order:['work','pro','playbook','articles','reels'],blocks:['pro'],cta:'עובדים יחד?',c:['עובדים','יחד?'],st:[['תוכניות שקבלן יכול לבנות מהן.'],['<span class="mute">כל פרט</span> מסומן.'],['חשמל, אינסטלציה, גז, מיזוג, נגרות ונירוסטה, באותו סט.'],['<span class="mute">ואיש קשר</span> אחד.']]},
+ fan:{order:['work','reels','articles','fan','playbook'],blocks:['fan'],cta:'עקבו אחרינו',c:['בואו','לבקר.'],st:[['כל מקום מתחיל בקו אחד.'],['<span class="mute">ואז</span> מקבל אור, חומר וריח.'],['מסקיצה בעיפרון ועד הקפה הראשון שיוצא מהמכונה.'],['<span class="mute">הנה</span> מאחורי הקלעים.']]}
+};
+const INTRO={
+ owner:{h:'פותחים עסק אוכל?',p:'הנה הדרך הכי קצרה להבין איך אנחנו עובדים ומה זה יכול להיות אצלכם.',q:'מה אתם פותחים?',chips:[['מסעדה','rest'],['בית קפה','cafe'],['מאפייה','bakery'],['בר','bar'],['מעדנייה או אטליז','deli']],links:[['מידע ומאמרים לפותחי עסק אוכל','articles'],['איך עובד התהליך, שלב אחרי שלב','playbook'],['שאלות שמסעדנים שואלים אותנו','faq'],['דברו איתנו','close']]},
+ pro:{h:'לאנשי המקצוע',p:'מעצבים, אדריכלים, קבלנים וספקים: כאן רואים איך נראות התוכניות שלנו.',links:[['מקרה לדוגמה: היכל התרבות פסגת זאב','pcase'],['גלריית תוכניות, סקיצות ומודלים','playbook'],['מה כולל סט התוכניות','pro'],['מאמרים לאנשי מקצוע','articles'],['שיתוף פעולה','close']]},
+ fan:{h:'מאחורי הקלעים',p:'סקיצות, הדמיות, אתרי בנייה ופתיחות. בלי מכירות, רק הסיפור.',links:[['רילסים מהפרויקטים','reels'],['הדמיה מול מציאות: Ethos','@ethos'],['סיפורים מאחורי הקלעים','articles'],['עקבו באינסטגרם','fan']]}};
+function drawIntro(d){const I=INTRO[d];$('#di').innerHTML=`<div><h2>${I.h}</h2><p>${I.p}</p></div><div>${I.chips?`<div class="q">${I.q}</div><div class="chips">${I.chips.map(([t,f])=>`<button type="button" data-f="${f}">${t}</button>`).join('')}</div>`:''}<div class="links">${I.links.map(([t,id])=>`<a href="#home" data-to="${id}">${t}</a>`).join('')}</div></div>`}
+$('#di').addEventListener('click',e=>{
+ const c=e.target.closest('[data-f]');if(c){const b=$(`#filters .tag[data-f="${c.dataset.f}"]`);if(b)b.click();glide($('#grid'));return}
+ const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();const t=a.dataset.to;
+ if(t==='@ethos'){location.hash='ethos';setTimeout(()=>$('#vs').scrollIntoView({behavior:'smooth'}),400);return}
+ glide($('#'+t));
+});
+/* articles */
+const ARTS=[
+ ['owner','פותחים מסעדה: כל השלבים','מבחירת הנכס, דרך תוכנית ההעמדה ועד ההדמיות.','img/plan_color.png',1,'#a-open'],
+ ['owner','חצי מהמסעדות נסגרות. זה לא חייב להיות הימור','מיקום, תפריט ממוקד ותכנון שעובד בעומס: מה מבדיל מסעדה שמצליחה.','img/gf/p0.jpg',1,'#a-fail'],
+ ['owner','תכנון נכון חוסך עובדים','איך התוכנית קובעת כמה ידיים צריך במשמרת, ולמה מתחילים מהתפריט.','img/w_meatN2.jpg',1,'#a-staff'],
+ ['owner','רישוי עסק: לא מוותרים עד החתימה','איך ליווינו את פלאפל בר אילן מול משרד הבריאות, סבב אחרי סבב.','img/lic_fba_plan.jpg',1,'#a-lic'],
+ ['owner','כמה מקומות ישיבה באמת נכנסים?','איך מחלקים אולם בין שולחנות, מעברים, דלפק ותור.','img/w_arais0.jpg'],
+ ['owner','מטבח שעובד בעומס: טעויות תכנון נפוצות','מה קורה כשהמטבח קטן מדי, רחוק מדי או בנוי הפוך.','img/w_falafel1.jpg'],
+ ['pro','חומרים שעובדים, ושלא עובדים, בעסקי אוכל','רצפות, משטחים וחיפויים שעומדים בשומן, בניקיון ובעומס.','img/pr03.jpg',1],
+ ['pro','מה צריך להופיע בסט תוכניות לקבלן','מההעמדה ועד פרט הנגרות: הרשימה שאנחנו עובדים לפיה.','img/st4.jpg',1],
+ ['fan','הדמיה מול מציאות: מה השתנה בדרך ב-Ethos','למה ציור הקיר התחלף, ומה נשאר בדיוק כמו בתוכנית.','img/vs_render.jpg',0,'#ethos'],
+ ['fan','Thinkers: מזקקה שמזקקת מהאוויר של ירושלים','מפעל שלם ב-300 מטר בשוק מחנה יהודה, ומים שנוצרים מהאוויר.','img/w_thinkers1.jpg',1,'#a-thk']
+];
+const AL={owner:'למסעדנים',pro:'לאנשי מקצוע',fan:'מאחורי הקלעים'};
+$('#arts').innerHTML=ARTS.map(([a,h,t,img,pp,href])=>`<a class="art" data-a="${a}" href="${href||'#home'}"${href?'':' data-soon="1"'}><div class="ph"><img src="${img}" alt="" loading="lazy"${pp?' class="pp"':''}></div><small>${AL[a]}${href?'':'<i>בכתיבה</i>'}</small><h3>${h}</h3><p>${t}</p></a>`).join('');
+$('#arts').addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(a)e.preventDefault()});
+$('#afilters').innerHTML=[['all','הכול'],['owner','למסעדנים'],['pro','לאנשי מקצוע'],['fan','מאחורי הקלעים']].map(([k,v],i)=>`<button type="button" class="tag" data-a="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
+function artFilter(k){$$('#afilters .tag').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===k));$$('#arts .art').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.a!==k))}
+$('#afilters').addEventListener('click',e=>{const b=e.target.closest('.tag');if(b)artFilter(b.dataset.a)});
+let curDoor=null;
+function setDoor(d,anim){
+  const D=DOORS[d];if(!D)return;curDoor=d;
+  $$('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.door===d));
+  const apply=()=>{
+    D.order.forEach((id,i)=>{const el=$('#'+id);if(el)el.style.order=i});
+    ['faq','pro','fan'].forEach(id=>$('#'+id).classList.toggle('on',D.blocks.includes(id)));
+    $('#states').innerHTML=D.st.map(([h])=>`<div class="state rise"><span>${h}</span></div>`).join('');
+    $('#topcta').textContent=D.cta;$('#c1').textContent=D.c[0];$('#c2').textContent=D.c[1];
+    try{watch()}catch(e){}
+    try{artFilter(d)}catch(e){}
+  };
+  if(anim&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(apply);else apply();
+  try{localStorage.setItem('door',d)}catch(e){}
+}
+$$('.who button').forEach(b=>b.addEventListener('click',()=>{setDoor(b.dataset.door,true);drawIntro(b.dataset.door);$('#door-intro').classList.add('on');setTimeout(()=>{$('#states').querySelectorAll('.rise').forEach(r=>r.classList.add('in'));$('#door-intro').scrollIntoView({behavior:'smooth',block:'start'})},120)}));
+{let d=null;try{const s=localStorage.getItem('door');if(s&&DOORS[s])d=s}catch(e){}setDoor(d||'owner',false);if(!d){$$('.who button').forEach(b=>b.setAttribute('aria-pressed','false'));['work','reels','playbook','articles','faq'].forEach((id,i)=>{const el=$('#'+id);if(el)el.style.order=i});try{artFilter('all')}catch(e){}}}
+{const pw=$('#pro-wa');if(pw)pw.href='https://wa.me/972545999273?text='+encodeURIComponent('שלום אבי, אני מהתחום (מעצב/ת, קבלן/ית או ספק/ית) ואשמח לדבר על שיתוף פעולה.')}
+
+/* rising text */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+function watch(){$$('.rise:not(.in)').forEach(el=>io.observe(el))}
+watch();
+
+/* playbook progress pill */
+const stepIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.s;$$('#ico i').forEach((d,j)=>d.classList.toggle('on',j<=k))}}),{threshold:.5});
+$$('.step').forEach(s=>stepIO.observe(s));
+
+/* colour comes in on hover, or when a card reaches the middle of a phone screen */
+const live=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+function watchLive(){document.querySelectorAll('.step').forEach(el=>live.observe(el));if(matchMedia('(hover: none)').matches)document.querySelectorAll('.card').forEach(el=>live.observe(el))}
+watchLive();const _draw=draw;draw=function(f){_draw(f);watchLive()};
+/* reels: play on hover, or in the middle of a phone screen */
+document.querySelectorAll('.rcard').forEach(c=>{const v=c.querySelector('video');c.addEventListener('mouseenter',()=>{if(!isStill())v.play().catch(()=>{})});c.addEventListener('mouseleave',()=>{if(!c.classList.contains('live'))v.pause()})});
+const rlive=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.target.classList.toggle('live',e.isIntersecting);if(e.isIntersecting&&!isStill())v.play().catch(()=>{});else v.pause()}),{rootMargin:'-30% -20% -30% -20%'});
+if(matchMedia('(hover: none)').matches)document.querySelectorAll('.rcard').forEach(c=>rlive.observe(c));
+{const sr=document.getElementById('sr'),b=document.getElementById('snd');b.addEventListener('click',()=>{sr.muted=!sr.muted;if(!sr.muted)sr.play().catch(()=>{});b.textContent=sr.muted?'הפעלת קול':'השתקה'});const slow=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));const go=()=>{if(!isStill())sr.play().catch(()=>{})};if(!slow&&!isStill()){if(matchMedia('(min-width: 900px) and (hover: hover)').matches)go();else{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.5});o.observe(sr)}}sr.addEventListener('click',()=>{sr.paused?sr.play().catch(()=>{}):sr.pause()})}
+/* entrances: cards, reels and beliefs come in one after another; playbook numbers count up */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const eio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');eio.unobserve(e.target)}}),{threshold:.12});
+function stagger(sel,m=3){document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('enter-up'))return;el.classList.add('enter-up');el.style.setProperty('--d',(i%m)*0.12+'s');eio.observe(el)})}
+function entrances(){stagger('#grid .card');stagger('.rcard',5);stagger('.beliefs>div');stagger('.team>div')}
+entrances();const _d2=draw;draw=function(f){_d2(f);entrances()};
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(still){el.textContent=String(n).padStart(2,'0');return}let k=0;const t=setInterval(()=>{k++;el.textContent=String(k).padStart(2,'0');if(k>=n)clearInterval(t)},Math.max(40,420/n))}),{threshold:.1});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+/* floating button: back to top on the home page, back home from a project */
+{const fab=document.getElementById('fab'),fi=document.getElementById('fabi'),rt=document.getElementById('ringtxt');
+ const proj=()=>['#ethos','#gafan','#pablo','#fitland','#a-open','#a-lic','#a-fail','#a-thk','#a-staff','#nagishut'].includes(location.hash);
+ function ring(t){const ch=[...t],n=ch.length;rt.innerHTML=ch.map((c,i)=>{const a=-(i/n)*360;return `<text x="50" y="14" text-anchor="middle" transform="rotate(${a.toFixed(2)} 50 50)">${c===' '?'&#160;':c.replace('<','&lt;')}</text>`}).join('')}
+ function upd(){const p=proj();document.querySelector('.top').classList.toggle('bar',p||scrollY>innerHeight*.8);fab.classList.toggle('on',p||scrollY>innerHeight*.9);fi.textContent=p?'⌂':'↑';ring(p?'לדף הבית · אבי עדי עיצוב · ':'חזרה למעלה · אבי עדי עיצוב · ');fab.setAttribute('aria-label',p?'חזרה לדף הבית':'חזרה לראש העמוד')}
+ fab.addEventListener('click',()=>{if(proj()){location.hash='home'}else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',upd);upd();}
+/* side-scroll arrows; on touch screens the moving belts become swipeable rows with arrows */
+{const touch=matchMedia('(hover: none)').matches;
+ function arrows(sc){if(!sc||sc.dataset.hs)return;sc.dataset.hs=1;const w=document.createElement('div');w.className='hs';sc.parentNode.insertBefore(w,sc);w.appendChild(sc);
+  const mk=(c,t,l)=>{const b=document.createElement('button');b.type='button';b.className='hs-btn '+c;b.textContent=t;b.setAttribute('aria-label',l);w.appendChild(b);return b};
+  const prev=mk('hs-prev','→','הקודם'),next=mk('hs-next','←','הבא');
+  const step=()=>Math.max(200,sc.clientWidth*.8);
+  next.onclick=()=>sc.scrollBy({left:-step(),behavior:'smooth'});prev.onclick=()=>sc.scrollBy({left:step(),behavior:'smooth'});
+  const st=()=>{const max=sc.scrollWidth-sc.clientWidth,x=Math.abs(sc.scrollLeft);prev.disabled=x<4;next.disabled=x>max-4||max<4};
+  sc.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);setTimeout(st,300);st()}
+ arrows(document.querySelector('.rrow'));arrows(document.querySelector('#licrow'));
+ if(touch){document.querySelectorAll('.prow,.strip .run').forEach(r=>{const k=[...r.children];k.slice(k.length/2).forEach(c=>c.remove());arrows(r)})}
+}
+/* routing */
+const VIEWS=['ethos','gafan','pablo','fitland','a-open','a-lic','a-fail','a-thk','a-staff','nagishut'];
+function route(){const h=location.hash.slice(1),id=VIEWS.includes(h)?h:'home';$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0);watch();onScroll()}
+addEventListener('hashchange',route);
+
+/* glide: curtain transition between sections (instant when reduced motion) */
+const LBL={work:'עבודות',grid:'עבודות',playbook:'פלייבוק',articles:'מידע',about:'אודות',close:'בואו נדבר',press:'פודקאסט'};
+let cur=document.getElementById('curtain');if(!cur){cur=document.createElement('div');cur.id='curtain';cur.setAttribute('aria-hidden','true');cur.innerHTML='<b></b><i></i>';document.body.appendChild(cur)}
+let gliding=false;
+function glide(el,before,label){if(!el)return;
+ const jump=()=>{before&&before();const fc=el.firstElementChild,pt=(parseFloat(getComputedStyle(el).paddingTop)||0)+(fc?Math.min(parseFloat(getComputedStyle(fc).paddingTop)||0,140):0);const y=(el.getBoundingClientRect().top+scrollY+pt)-(innerWidth<700?84:96);scrollTo({top:Math.max(0,y),behavior:'instant'})};
+ if(reduce||gliding){jump();return}
+ gliding=true;cur.querySelector('b').textContent=label||LBL[el.id]||'';cur.className='';void cur.offsetWidth;cur.className='in';
+ setTimeout(()=>{jump();el.classList.add('landed');cur.className='out';setTimeout(()=>{cur.className='';gliding=false},600);setTimeout(()=>el.classList.remove('landed'),1200)},760)}
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=a.dataset.go;const away=['#ethos','#gafan','#pablo','#fitland','#a-open','#a-lic','#a-fail','#a-thk','#a-staff','#nagishut'].includes(location.hash);glide($('#'+t),away?()=>{history.pushState(null,'','#home');route()}:null,LBL[t]||a.textContent.trim())}));
+
+/* story */
+const story=$('#story'),sf=$('#sframe'),caps=$$('#caps>div'),sR=$('.s-r'),sP=$('.s-p');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function onScroll(){
+  if(!$('#ethos').classList.contains('on'))return;
+  const h=innerHeight,r=story.getBoundingClientRect(),p=cl(-r.top/(r.height-h));
+  sf.style.setProperty('--prog',p);sf.style.setProperty('--draw',cl(p/.25)*100+'%');sf.style.setProperty('--fill',cl((p-.25)/.2));
+  sR.style.opacity=cl((p-.5)/.15);sP.style.opacity=cl((p-.78)/.15);
+  const st=p<.25?0:p<.5?1:p<.78?2:3;caps.forEach((c,i)=>c.classList.toggle('on',i===st));
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+const vs=$('#vs'),vsr=$('#vsr');vsr.addEventListener('input',()=>vs.style.setProperty('--x',vsr.value+'%'));
+const msg=$('#msg'),wa=$('#wa');
+function upd(){const t=`שלום אבי, אני פותח/ת ${$('#q1').value} באזור ${$('#q2').value}. השלב: ${$('#q3').value}. אשמח לדבר.`;msg.textContent='ההודעה שתישלח: '+t;wa.href='https://wa.me/972545999273?text='+encodeURIComponent(t)}
+['#q1','#q2','#q3'].forEach(s=>$(s).addEventListener('change',upd));upd();
+/* gafan ceiling video */
+{document.querySelectorAll('.gf-v').forEach(gv=>{new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!isStill())gv.play().catch(()=>{});else gv.pause()}),{threshold:.4}).observe(gv)})}
+/* podcast clips: play when visible, tap for sound */
+{const figs=[...document.querySelectorAll('#podrow figure')];
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting&&!isStill())v.play().catch(()=>{});else v.pause()}),{threshold:.6});
+ figs.forEach(f=>{io2.observe(f);f.addEventListener('click',()=>{const v=f.querySelector('video');const on=v.muted;figs.forEach(g=>{const w=g.querySelector('video');w.muted=true;g.classList.remove('snd')});if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});f.classList.add('snd')}})});}
+/* lead capture: every WhatsApp click is also logged to the studio's leads sheet + email alert */
+const LEAD_URL='https://script.google.com/macros/s/AKfycbzWrKwC1Ttts2fAEL8i5VvCBxZX_AH5X27NUv4sUPuKv7xZ7ROoKyvj2QexGO_ImcjZ/exec';
+let lastLead=0;
+function sendLead(f){if(Date.now()-lastLead<20000)return;lastLead=Date.now();const d=new URLSearchParams(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),aud:(document.querySelector('.who button[aria-pressed=true]')||{dataset:{}}).dataset.door||''},f));try{if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD_URL,d)))fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d,keepalive:true})}catch(e){}}
+wa.addEventListener('click',()=>sendLead({type:$('#q1').value,area:$('#q2').value,stage:$('#q3').value,msg:msg.textContent.replace('ההודעה שתישלח: ','')}));
+{const pw=$('#pro-wa');if(pw)pw.addEventListener('click',()=>sendLead({type:'שיתוף פעולה (איש מקצוע)',area:'',stage:'',aud:'pro',msg:'פנייה מאיש מקצוע דרך האתר'}))}
+route();
+}
+</script>
+</body>
+</html>
+
+</body></html>
