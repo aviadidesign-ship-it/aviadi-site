@@ -107,6 +107,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 .card .tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:end;max-width:200px}
 .card .go{font-weight:700;font-size:13px;opacity:0;transition:opacity .2s}
 .card:hover .go,.card:focus-visible .go{opacity:1}
+.card .soon{position:absolute;top:12px;inset-inline-start:12px;z-index:3;background:var(--hot);color:var(--ink);font:800 14px/1 Heebo,sans-serif;padding:7px 12px}
 .card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:auto;height:100%;min-height:300px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:span 2}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.card .meta{grid-template-columns:1fr}.card .tags{justify-content:start}}
@@ -1210,7 +1211,7 @@ $('#filters').innerHTML=F.map(([k,v],i)=>`<button type="button" class="tag" data
 const grid=$('#grid');
 function draw(f){
   grid.innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>f==='all'?p.f!=='home':p.f===f).map(({p,i})=>`<a class="card${p.wide&&f==='all'?' wide':''}" href="${p.href||'#home'}" data-i="${i}" tabindex="0">
-   <div class="ph">${p.img.map((s,j)=>`<img src="${s}" alt="${j?'':esc(p.n)}" loading="lazy" class="${j?'':'on'}">`).join('')}</div>
+   <div class="ph">${p.t.includes('בקרוב')?'<span class="soon">בקרוב</span>':''}${p.img.map((s,j)=>`<img src="${s}" alt="${j?'':esc(p.n)}" loading="lazy" class="${j?'':'on'}">`).join('')}</div>
    <div class="meta"><div><b>${esc(p.n)}</b><small>${esc(p.k)}</small></div><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${p.href?'<span class="go">כניסה ←</span>':''}</div></div></a>`).join('');
 }
 draw('all');
