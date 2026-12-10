@@ -360,14 +360,19 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
 /* close */
 .close{background:var(--hot);padding-block:80px 30px}
 .close h2{font:900 clamp(80px,16vw,260px)/.8 Heebo,sans-serif;letter-spacing:-.06em}
-.lead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:44px}
+.lead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:44px}
 .lead label{display:grid;gap:6px;font-weight:700;font-size:13px}
+.lead input{font:700 17px Heebo,sans-serif;padding:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:52px;border-radius:0;width:100%;text-align:right}
+.lead input::placeholder{color:var(--ink);opacity:.45}
+.lead input[aria-invalid=true]{border-color:#b3001b;box-shadow:inset 0 0 0 1px #b3001b}
+.ph-err{margin-top:10px;font-weight:900;color:#b3001b;min-height:1em}
 .lead select{font:700 17px Heebo,sans-serif;padding:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:52px;border-radius:0}
 .send{background:var(--ink);color:var(--hot);padding:15px 22px;font-weight:900;min-height:52px;display:inline-flex;align-items:center;white-space:nowrap}
 .send:hover{background:#fff;color:var(--ink)}
 .msg{margin-top:14px;font-weight:500;max-width:none}
 .foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-weight:700;font-size:14px;margin-top:90px;border-top:2px solid var(--ink);padding-top:14px}
 .foot span{font-weight:400}
+@media(max-width:1100px){.lead{grid-template-columns:1fr 1fr}.lead .send{justify-content:center}}
 @media(max-width:760px){.lead{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
 /* project page */
 .p-head{padding-top:110px;padding-bottom:40px}
@@ -605,8 +610,11 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
         <select id="q2"><option>ירושלים והסביבה</option><option>תל אביב והמרכז</option><option>השפלה</option><option>הצפון</option><option>הדרום</option></select></label>
       <label for="q3">באיזה שלב
         <select id="q3"><option>רק רעיון</option><option>כבר יש נכס</option><option>הנכס בשיפוץ</option><option>סניף נוסף לרשת</option></select></label>
+      <label for="q4">טלפון לחזרה *
+        <input id="q4" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="pherr" placeholder="050-0000000" dir="ltr"></label>
       <a class="send" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ ←</a>
     </form>
+    <p class="ph-err" id="pherr" role="alert"></p>
     <p class="msg" id="msg" aria-live="polite"></p>
     <div class="foot">
       <div>סטודיו<br><span>האורן 35, מבשרת ציון<br>א׳–ה׳</span></div>
@@ -1381,7 +1389,13 @@ function upd(){const t=`שלום אבי, אני פותח/ת ${$('#q1').value} ב
 const LEAD_URL='https://script.google.com/macros/s/AKfycbzWrKwC1Ttts2fAEL8i5VvCBxZX_AH5X27NUv4sUPuKv7xZ7ROoKyvj2QexGO_ImcjZ/exec';
 let lastLead=0;
 function sendLead(f){if(Date.now()-lastLead<20000)return;lastLead=Date.now();const d=new URLSearchParams(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),aud:(document.querySelector('.who button[aria-pressed=true]')||{dataset:{}}).dataset.door||''},f));try{if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD_URL,d)))fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d,keepalive:true})}catch(e){}}
-wa.addEventListener('click',()=>sendLead({type:$('#q1').value,area:$('#q2').value,stage:$('#q3').value,msg:msg.textContent.replace('ההודעה שתישלח: ','')}));
+/* phone is required: no WhatsApp and no lead without a reachable number */
+const ph=$('#q4'),phErr=$('#pherr');
+function phoneOk(){const d=ph.value.replace(/\D/g,'');return /^0\d{8,9}$/.test(d)||/^972\d{8,9}$/.test(d)}
+ph.addEventListener('input',()=>{if(ph.getAttribute('aria-invalid')==='true'&&phoneOk()){ph.setAttribute('aria-invalid','false');phErr.textContent=''}});
+wa.addEventListener('click',e=>{if(!phoneOk()){e.preventDefault();ph.setAttribute('aria-invalid','true');phErr.textContent='נא להשאיר מספר טלפון כדי שנוכל לחזור אליך';ph.focus();return}
+ ph.setAttribute('aria-invalid','false');phErr.textContent='';
+ sendLead({type:$('#q1').value,area:$('#q2').value,stage:$('#q3').value,phone:ph.value.trim(),msg:msg.textContent.replace('ההודעה שתישלח: ','')+' | טלפון: '+ph.value.trim()})});
 {const pw=$('#pro-wa');if(pw)pw.addEventListener('click',()=>sendLead({type:'שיתוף פעולה (איש מקצוע)',area:'',stage:'',aud:'pro',msg:'פנייה מאיש מקצוע דרך האתר'}))}
 route();
 }
