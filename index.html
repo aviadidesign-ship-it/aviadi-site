@@ -207,7 +207,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 .home-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* floating contact buttons: WhatsApp always, call on mobile (opposite side from the home button) */
-.cta-fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:40;display:flex;flex-direction:column-reverse;gap:10px}
+.cta-fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:40;display:flex;flex-direction:column-reverse;gap:10px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.cta-fab.on,.cta-fab:focus-within{opacity:1;transform:none;pointer-events:auto}
 .cta-fab a{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--hot);display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper),0 8px 24px rgba(0,0,0,.22);transition:transform .2s,background .2s,color .2s}
 .cta-fab a:hover{transform:scale(1.07);background:var(--hot);color:var(--ink)}
 .cta-fab a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -1343,7 +1344,7 @@ document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 {const fab=document.getElementById('fab'),fi=document.getElementById('fabi'),rt=document.getElementById('ringtxt');
  const proj=()=>['#ethos','#gafan','#pablo','#fitland','#a-open','#a-lic','#a-fail','#a-thk','#a-staff','#a-padel','#nagishut'].includes(location.hash);
  function ring(t){const ch=[...t],n=ch.length;rt.innerHTML=ch.map((c,i)=>{const a=-(i/n)*360;return `<text x="50" y="14" text-anchor="middle" transform="rotate(${a.toFixed(2)} 50 50)">${c===' '?'&#160;':c.replace('<','&lt;')}</text>`}).join('')}
- function upd(){const p=proj();document.querySelector('.top').classList.toggle('bar',p||scrollY>innerHeight*.8);fab.classList.toggle('on',p||scrollY>innerHeight*.9);fi.textContent=p?'⌂':'↑';ring(p?'לדף הבית · אבי עדי עיצוב · ':'חזרה למעלה · אבי עדי עיצוב · ');fab.setAttribute('aria-label',p?'חזרה לדף הבית':'חזרה לראש העמוד')}
+ function upd(){const p=proj();document.querySelector('.top').classList.toggle('bar',p||scrollY>innerHeight*.8);fab.classList.toggle('on',p||scrollY>innerHeight*.9);{const cf=document.getElementById('ctafab');if(cf)cf.classList.toggle('on',p||scrollY>innerHeight*.6)}fi.textContent=p?'⌂':'↑';ring(p?'לדף הבית · אבי עדי עיצוב · ':'חזרה למעלה · אבי עדי עיצוב · ');fab.setAttribute('aria-label',p?'חזרה לדף הבית':'חזרה לראש העמוד')}
  fab.addEventListener('click',()=>{if(proj()){location.hash='home'}else scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
  addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',upd);upd();}
 /* side-scroll arrows; on touch screens the moving belts become swipeable rows with arrows */
