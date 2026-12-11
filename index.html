@@ -206,6 +206,16 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 .home-fab:hover svg{animation-duration:4s}
 .home-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* floating contact buttons: WhatsApp always, call on mobile (opposite side from the home button) */
+.cta-fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:40;display:flex;flex-direction:column-reverse;gap:10px}
+.cta-fab a{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--hot);display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper),0 8px 24px rgba(0,0,0,.22);transition:transform .2s,background .2s,color .2s}
+.cta-fab a:hover{transform:scale(1.07);background:var(--hot);color:var(--ink)}
+.cta-fab a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cta-fab svg{width:28px;height:28px;fill:currentColor}
+.cta-fab .call{display:none}
+@media(max-width:760px){.cta-fab{bottom:14px;inset-inline-start:14px}.cta-fab a{width:52px;height:52px}.cta-fab svg{width:25px;height:25px}.cta-fab .call{display:grid}}
+@media print{.cta-fab{display:none}}
+
 @media(prefers-reduced-motion:reduce){.home-fab svg{animation:none}}
 .step .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease,transform 3s ease,filter .5s}
 .step .img img.on{opacity:1}
@@ -1111,6 +1121,7 @@ html.still *,html.still *::before,html.still *::after{animation-play-state:pause
   <a class="next pad" href="#home" data-go="work"><small>הפרויקט הבא</small><h2>Thinkers</h2></a>
 </main>
 
+<div class="cta-fab" id="ctafab"><a class="wa" id="fab-wa" href="https://wa.me/972545999273?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%91%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8." target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ לאבי עדי עיצוב" data-loc="float"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.25 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a><a class="call" id="fab-call" href="tel:+972545999273" aria-label="התקשרות לאבי עדי עיצוב, 054-599-9273" data-loc="float"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></a></div>
 <button class="home-fab" id="fab" type="button" aria-label="חזרה לראש העמוד"><svg viewBox="0 0 100 100" aria-hidden="true" id="ringtxt"></svg><i id="fabi">↑</i></button>
 <script>
 {
@@ -1397,6 +1408,13 @@ wa.addEventListener('click',e=>{if(!phoneOk()){e.preventDefault();ph.setAttribut
  ph.setAttribute('aria-invalid','false');phErr.textContent='';
  sendLead({type:$('#q1').value,area:$('#q2').value,stage:$('#q3').value,phone:ph.value.trim(),msg:msg.textContent.replace('ההודעה שתישלח: ','')+' | טלפון: '+ph.value.trim()})});
 {const pw=$('#pro-wa');if(pw)pw.addEventListener('click',()=>sendLead({type:'שיתוף פעולה (איש מקצוע)',area:'',stage:'',aud:'pro',msg:'פנייה מאיש מקצוע דרך האתר'}))}
+/* GA4 contact events: whatsapp_click / phone_click on any link, generate_lead on a valid form send (marked as key events in GA) */
+{const ev=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,p)}catch(e){}};
+ const where=a=>a.dataset.loc||(a.closest('#ctafab')?'float':a.closest('.foot')?'footer':a.closest('#nagishut')?'accessibility':a.id==='pro-wa'?'pro':(a.closest('main[id]')||{}).id||'page');
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
+  if(a.id==='wa'){if(phoneOk())ev('generate_lead',{method:'whatsapp_form',lead_type:$('#q1').value,lead_area:$('#q2').value,lead_stage:$('#q3').value});return}
+  if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h))ev('whatsapp_click',{link_location:where(a)});
+  else if(/^tel:/.test(h))ev('phone_click',{link_location:where(a)})},true)}
 route();
 }
 </script>
