@@ -209,6 +209,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[t
 /* floating contact buttons: WhatsApp always, call on mobile (opposite side from the home button) */
 .cta-fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:40;display:flex;flex-direction:column-reverse;gap:10px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
 .cta-fab.on,.cta-fab:focus-within{opacity:1;transform:none;pointer-events:auto}
+.cta-fab.on.off{opacity:0;transform:translateY(12px);pointer-events:none}
 .cta-fab a{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--hot);display:grid;place-items:center;box-shadow:0 0 0 2px var(--paper),0 8px 24px rgba(0,0,0,.22);transition:transform .2s,background .2s,color .2s}
 .cta-fab a:hover{transform:scale(1.07);background:var(--hot);color:var(--ink)}
 .cta-fab a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -1409,6 +1410,8 @@ wa.addEventListener('click',e=>{if(!phoneOk()){e.preventDefault();ph.setAttribut
  ph.setAttribute('aria-invalid','false');phErr.textContent='';
  sendLead({type:$('#q1').value,area:$('#q2').value,stage:$('#q3').value,phone:ph.value.trim(),msg:msg.textContent.replace('ההודעה שתישלח: ','')+' | טלפון: '+ph.value.trim()})});
 {const pw=$('#pro-wa');if(pw)pw.addEventListener('click',()=>sendLead({type:'שיתוף פעולה (איש מקצוע)',area:'',stage:'',aud:'pro',msg:'פנייה מאיש מקצוע דרך האתר'}))}
+/* hide the floating contact buttons while the contact form itself is on screen */
+{const cf=document.getElementById('ctafab'),cl=document.getElementById('close');if(cf&&cl&&'IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>cf.classList.toggle('off',e.isIntersecting)),{threshold:.15}).observe(cl)}
 /* GA4 contact events: whatsapp_click / phone_click on any link, generate_lead on a valid form send (marked as key events in GA) */
 {const ev=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,p)}catch(e){}};
  const where=a=>a.dataset.loc||(a.closest('#ctafab')?'float':a.closest('.foot')?'footer':a.closest('#nagishut')?'accessibility':a.id==='pro-wa'?'pro':(a.closest('main[id]')||{}).id||'page');
